@@ -37,18 +37,21 @@ class FloorIsLavaPlayer extends GameObject
 		}
 		
 		var holes = [];// [ {angle, distance, x, y, radius} ]
-		for(let i=0;i<this.game.holes;i++)
+		for(let i=0;i<this.game.holes.length;i++)
 		{
-			let holeX = this.game.canvas.width/2 + this.holes[i].x;
-			let holeY = this.game.canvas.height/2 + this.holes[i].y;
-			holes.push(this.getVectorToPoint({ x:holeX, y:holeY }));
+			let holeX = this.game.field.centerX + this.game.holes[i].x;
+			let holeY = this.game.field.centerY + this.game.holes[i].y;
+			let hole = this.getVectorToPoint({ x:holeX, y:holeY });
+			hole.radius = this.game.holes[i].radius;
+			holes.push(hole);
 		}
 		
 		var strategy = new this.strategy();
+		let position = this.getVectorToPoint(this);
 		var strategyResult = strategy.execute({
 			id:this.id,
-			position: { x: this.isMirrored? this.game.fieldWidth-(this.x-this.game.fieldX) : this.x-this.game.fieldX, y:this.y-this.game.fieldY },
-			field: { radius:this.game.fieldRadius }, //zero origin everything,
+			position: { x: position.x, y: position.y },
+			field: { radius:this.game.field.radius }, //zero origin everything,
 			holes: holes,
 			teamMates: teamMates,
 			otherTeam: otherTeam,

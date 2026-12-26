@@ -6,7 +6,7 @@ class Field
 	constructor({ game, isWalled })
 	{
 		this.game = game;
-		this.isWalled = isWalled;
+		this.isWalled = isWalled?? false;
 	}
 	
 	checkCollision(object)

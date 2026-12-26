@@ -36,11 +36,12 @@ class SumoPlayer extends GameObject
 			}
 		}
 		
+		var position = this.getVectorToPoint(this);
 		var strategy = new this.strategy();
 		var strategyResult = strategy.execute({
 			id:this.id,
-			position: { x: this.isMirrored? this.game.fieldWidth-(this.x-this.game.fieldX) : this.x-this.game.fieldX, y:this.y-this.game.fieldY },
-			field: { radius:this.game.fieldRadius }, //zero origin everything
+			position: { x: position.x, y: position.y },
+			field: { radius:this.game.field.radius }, //zero origin everything
 			teamMates: teamMates,
 			otherTeam: otherTeam,
 		});

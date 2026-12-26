@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Code Collision base-class tests</title>
+	<style>
+		body { font: 16px/1.5 Arial, sans-serif; margin: 2rem auto; max-width: 900px; padding: 0 1rem; color: #252525; }
+		h1 { margin-bottom: 0.25rem; }
+		#summary { font-weight: bold; }
+		#results { padding-left: 1.5rem; }
+		#results li { margin: 0.35rem 0; }
+		.pass { color: #176b36; }
+		.fail { color: #a52222; }
+		pre { white-space: pre-wrap; margin: 0.25rem 0; }
+	</style>
+</head>
+<body>
+	<h1>Code Collision tests</h1>
+	<p>Standalone browser tests for shared classes, current game types, and browser rendering. No build step, packages, or network access required.</p>
+	<p id="summary" aria-live="polite">Running tests…</p>
+	<ol id="results"></ol>
+	<script src="test-support.js"></script>
+	<script src="../js/Generics/GameObject.js"></script>
+	<script src="../js/Generics/Field.js"></script>
+	<script src="../js/Generics/Strategy.js"></script>
+	<script src="../js/Generics/Player.js"></script>
+	<script src="../js/Generics/Team.js"></script>
+	<script src="../js/Generics/Timer.js"></script>
+	<script src="../js/Generics/Game.js"></script>
+	<script src="../js/Soccer/SoccerBall.js"></script>
+	<script src="../js/Soccer/SoccerNet.js"></script>
+	<script src="../js/Soccer/SoccerStrategy.js"></script>
+	<script src="../js/Soccer/SoccerTeam.js"></script>
+	<script src="../js/Soccer/SoccerPlayer.js"></script>
+	<script src="../js/Soccer/SoccerGame.js"></script>
+	<script src="../js/SoccerChess/SoccerChessPlayer.js"></script>
+	<script src="../js/SoccerChess/SoccerChessGame.js"></script>
+	<script src="../js/SoccerSML/SoccerSMLStrategy.js"></script>
+	<script src="../js/SoccerSML/SoccerSMLPlayer.js"></script>
+	<script src="../js/SoccerSML/SoccerSMLGame.js"></script>
+	<script src="../js/CaptureTheFlag/CaptureTheFlagFlag.js"></script>
+	<script src="../js/CaptureTheFlag/CaptureTheFlagStrategy.js"></script>
+	<script src="../js/CaptureTheFlag/CaptureTheFlagTeam.js"></script>
+	<script src="../js/CaptureTheFlag/CaptureTheFlagPlayer.js"></script>
+	<script src="../js/CaptureTheFlag/CaptureTheFlagGame.js"></script>
+	<script src="../js/FloorIsLava/FloorIsLavaStrategy.js"></script>
+	<script src="../js/FloorIsLava/FloorIsLavaPlayer.js"></script>
+	<script src="../js/FloorIsLava/FloorIsLavaGame.js"></script>
+	<script src="../js/Sumo/SumoStrategy.js"></script>
+	<script src="../js/Sumo/SumoPlayer.js"></script>
+	<script src="../js/Sumo/SumoGame.js"></script>
+	<script src="base-classes.js"></script>
+	<script src="generic-edge-cases.js"></script>
+	<script src="game-classes.js"></script>
+	<script src="report.js"></script>
+</body>
+</html>

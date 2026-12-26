@@ -48,7 +48,7 @@ class GameObject
 	{
 		let dist = Math.sqrt((this.x - that.x)**2 + (this.y - that.y)**2);
 
-		if (dist < this.radius + this.radius) {              
+		if (dist < this.radius + that.radius) {
 			let theta1 = Math.atan2(this.vy, this.vx);
 			let theta2 = Math.atan2(that.vy, that.vx);
 			let phi = Math.atan2(that.y - this.y, that.x - this.x);
@@ -75,7 +75,8 @@ class GameObject
 	staticCollision(that, emergency=false)
 	{
 		let dist = Math.sqrt((this.x - that.x)**2 + (this.y - that.y)**2);
-		let overlap = this.radius + this.radius - dist;
+		if (dist >= this.radius + that.radius) { return; }
+		let overlap = this.radius + that.radius - dist;
 		let smallerObject = this.radius < that.radius ? this : that;
 		let biggerObject = this.radius < that.radius ? that : this;
 
@@ -102,6 +103,18 @@ class GameObject
 	{
 		let distance = Math.sqrt((this.x - that.x)**2 + (this.y - that.y)**2);
 		let angle = Math.atan2(that.y - this.y, that.x - this.x)*180/Math.PI;
-		return { angle: this.isMirrored? (angle<0? 180+angle : angle-180) : -1*angle, distance: distance, x:this.isMirrored? this.game.field.width-(that.x-this.game.field.x) : that.x-this.game.field.x, y:that.y-this.game.field.y };
+		let field = this.game.field;
+		let fieldRadiusX = field.radiusX?? field.radius?? 0;
+		let fieldRadiusY = field.radiusY?? field.radius?? 0;
+		let fieldX = field.x?? (field.centerX?? 0)-fieldRadiusX;
+		let fieldY = field.y?? (field.centerY?? 0)-fieldRadiusY;
+		let fieldWidth = field.width?? fieldRadiusX*2;
+		let x = that.x-fieldX;
+		return {
+			angle: this.isMirrored? (angle<0? 180+angle : angle-180) : -1*angle,
+			distance: distance,
+			x: this.isMirrored? fieldWidth-x : x,
+			y: that.y-fieldY
+		};
 	}
 }

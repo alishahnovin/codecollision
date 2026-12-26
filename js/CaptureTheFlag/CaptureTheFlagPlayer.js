@@ -46,12 +46,13 @@ class CaptureTheFlagPlayer extends Player
 		
 		let ownScore = this.team==this.game.homeTeam? this.game.homeTeam.score : this.game.awayTeam.score;
 		let otherScore = this.team==this.game.homeTeam? this.game.awayTeam.score : this.game.homeTeam.score;
+		let position = this.getVectorToPoint(this);
 		
 		var strategy = new this.strategy();
 		var strategyResult = strategy.execute({
 			id:this.id,
-			position: { x: this.isMirrored? this.game.fieldWidth-(this.x-this.game.fieldX) : this.x-this.game.fieldX, y:this.y-this.game.fieldY },
-			field: { width:this.game.fieldWidth, height:this.game.fieldHeight }, //zero origin everything
+			position: { x: position.x, y: position.y },
+			field: { width:this.game.field.width, height:this.game.field.height }, //zero origin everything
 			teamMates: teamMates,
 			otherTeam: otherTeam,
 			ownFlag: this.getVectorToPoint(ownFlag),

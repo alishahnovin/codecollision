@@ -6,6 +6,7 @@ class Player extends GameObject
 	constructor(params)
 	{
 		super(params);
+		this.id = params.id;
 	}
 	
 	setDirection()

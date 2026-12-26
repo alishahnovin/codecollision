@@ -74,6 +74,9 @@ Right now, the idea is anyone to host their own "events." That is:
 7. You can then load your strategy and others on the game screen by clicking **Load**.
 8. Select which strategies you want to have compete and hit **Start**.
 
+# Running the tests
+Open `tests/index.html` directly in a browser. The standalone test page covers shared classes, current game types, and browser rendering without a build step, external packages, or network access.
+
 # Check out a demo
 [![code / collision demo](https://www.codecollision.dev/video.png)](https://www.youtube.com/watch?v=89jUgw39IP8)
 
