@@ -9,7 +9,8 @@ class SoccerSMLGame extends SoccerGame
 		for(let i=0;i<this.players.length;i++)
 		{
 			this.players[i].setDirection();
-			if (this.players[i].strategyImplementation && this.players[i].strategyImplementation.size)
+			// Only the three published sizes are legal.
+			if (this.players[i].strategyImplementation && [SMALL, MEDIUM, LARGE].includes(this.players[i].strategyImplementation.size))
 			{
 				this.players[i].radius = this.players[i].strategyImplementation.size;
 			}

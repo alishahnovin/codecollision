@@ -1,3 +1,9 @@
+@font-face
+{
+	font-family: 'Didact Gothic';
+	font-display: swap;
+	src: url(fonts/DidactGothic-Regular.ttf) format('truetype');
+}
 body
 {
  overflow:hidden;
@@ -186,13 +192,23 @@ button
 	text-transform:none;
 	position: absolute;
 	top: 0px;
-	right: 0px;
-	bottom: 0px;
 	left: 0px;
 	width:50%;
 	height:100%;
+	box-sizing:border-box;
+	margin:0px;
+	padding:4px 8px;
+	border:none;
 	border-top:2px solid #50514F;
 	border-right:2px solid #50514F;
+	border-radius:0px;
+	resize:none;
+	outline:none;
+	tab-size:4;
+	white-space:pre;
+	background-color:#FFFFFF;
+	color:#222222;
+	font:12px/1.4 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
 }
 .editorToolbar
 {

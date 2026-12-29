@@ -1,4 +1,5 @@
 var testResults = [];
+var pendingTests = [];
 
 function assert(condition, message)
 {
@@ -7,7 +8,17 @@ function assert(condition, message)
 
 function assertEqual(actual, expected, message)
 {
-	if (JSON.stringify(actual) !== JSON.stringify(expected))
+	function equal(first, second)
+	{
+		if (first === second) { return true; }
+		if (!first || !second || typeof first !== "object" || typeof second !== "object") { return false; }
+		if (Array.isArray(first) !== Array.isArray(second)) { return false; }
+		var keys = Object.keys(first);
+		return keys.length === Object.keys(second).length && keys.every(function(key) {
+			return Object.prototype.hasOwnProperty.call(second, key) && equal(first[key], second[key]);
+		});
+	}
+	if (!equal(actual, expected))
 	{
 		throw new Error((message ? message + ": " : "") +
 			"expected " + JSON.stringify(expected) + ", got " + JSON.stringify(actual));
@@ -16,7 +27,8 @@ function assertEqual(actual, expected, message)
 
 function assertClose(actual, expected, tolerance, message)
 {
-	if (Math.abs(actual - expected) > tolerance)
+	if (!Number.isFinite(actual) || !Number.isFinite(expected) || !Number.isFinite(tolerance) ||
+		tolerance < 0 || Math.abs(actual - expected) > tolerance)
 	{
 		throw new Error((message ? message + ": " : "") +
 			"expected " + expected + " ± " + tolerance + ", got " + actual);
@@ -25,15 +37,40 @@ function assertClose(actual, expected, tolerance, message)
 
 function test(name, run)
 {
+	var result = { name: name, passed: false };
+	testResults.push(result);
 	try
 	{
-		run();
-		testResults.push({ name: name, passed: true });
+		var completion = run();
+		if (completion && typeof completion.then === "function")
+		{
+			pendingTests.push(completion.then(function() {
+				result.passed = true;
+			}, function(error) {
+				result.error = error;
+			}));
+		}
+		else { result.passed = true; }
 	}
 	catch (error)
 	{
-		testResults.push({ name: name, passed: false, error: error });
+		result.error = error;
 	}
+}
+
+function assertThrows(run, expectedMessage)
+{
+	var thrown;
+	try { run(); } catch (error) { thrown = error; }
+	assert(thrown instanceof Error, "Expected an Error to be thrown");
+	if (expectedMessage) { assert(thrown.message.indexOf(expectedMessage) !== -1, thrown.message); }
+}
+
+function assertStrategyResult(result)
+{
+	assert(result && Number.isFinite(result.angle), "Strategy angle must be finite");
+	assert(Number.isFinite(result.power) && result.power >= 0 && result.power <= 100,
+		"Strategy power must be finite and in [0, 100]");
 }
 
 function makeGame(options)
@@ -179,7 +216,7 @@ test("Object collision detects contact using both radii", function() {
 
 test("Field defaults to un-walled", function() {
 	var field = new Field({});
-	assertEqual([field.isWalled, field.game], [false, null]);
+	assertEqual([field.isWalled, field.game], [false, undefined]);
 	assertEqual(field.checkCollision({}), { x: 1, y: 1, collided: false });
 });
 

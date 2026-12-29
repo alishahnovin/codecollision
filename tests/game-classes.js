@@ -15,11 +15,15 @@ function createStrategy(angle, power, observe)
 function createGame(GameType, strategyType)
 {
 	strategyType = strategyType || createStrategy(0, 100);
+	var metadata = Object.values(CodeCollision.GameTypes).filter(function(info) {
+		return info.gameType === GameType;
+	})[0];
+	assert(metadata, "Missing game registration for " + GameType.name);
 	return new GameType({
 		homeStrategy: strategyType,
 		awayStrategy: strategyType,
-		playerType: GameType.game.playerType,
-		teamType: GameType.game.teamType,
+		playerType: metadata.playerType,
+		teamType: metadata.teamType,
 		isEditMode: true
 	});
 }
@@ -52,7 +56,7 @@ test("All registered game types construct and render in a local browser", functi
 		assert(game.canvas.getContext("2d"));
 		game.redraw();
 	}
-	assertEqual(CodeCollision.registeredGames.length, 7);
+	assertEqual(Object.values(CodeCollision.GameTypes).filter(function(info) { return info.hasLaunched; }).length, 7);
 });
 
 test("Browser canvas rendering draws game objects for each game type", function() {

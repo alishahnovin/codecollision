@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Code Collision base-class tests</title>
+	<title>Code Collision tests</title>
 	<style>
 		body { font: 16px/1.5 Arial, sans-serif; margin: 2rem auto; max-width: 900px; padding: 0 1rem; color: #252525; }
 		h1 { margin-bottom: 0.25rem; }
@@ -13,13 +13,25 @@
 		.pass { color: #176b36; }
 		.fail { color: #a52222; }
 		pre { white-space: pre-wrap; margin: 0.25rem 0; }
+		#next-steps { border-left: 3px solid #a52222; background: #fff5f5; padding: 0.75rem 1rem; }
+		[hidden] { display: none; }
 	</style>
 </head>
 <body>
 	<h1>Code Collision tests</h1>
-	<p>Standalone browser tests for shared classes, current game types, and browser rendering. No build step, packages, or network access required.</p>
+	<p>Standalone tests for shared classes, games, gameplay stability, strategy rules, file loading, security, and browser rendering. No build step, packages, or network access required.</p>
 	<p id="summary" aria-live="polite">Running tests…</p>
+	<div id="next-steps" hidden>
+		<strong>What to do next</strong>
+		<p>Share the failed test names and details below with your coding agent. Ask it to fix the cause and rerun this suite. If a local file is missing, restore the complete repository.</p>
+		<button type="button" onclick="location.reload()">run tests again</button>
+	</div>
 	<ol id="results"></ol>
+	<script src="bootstrap.js"></script>
+	<script src="../js/StrategyRules.js"></script>
+	<script src="../js/CodeCollision.js"></script>
+	<script src="../js/CodeArea.js"></script>
+	<script src="../js/Editor.js"></script>
 	<script src="test-support.js"></script>
 	<script src="../js/Generics/GameObject.js"></script>
 	<script src="../js/Generics/Field.js"></script>
@@ -59,6 +71,8 @@
 	<script src="generic-edge-cases.js"></script>
 	<script src="game-classes.js"></script>
 	<script src="roller-derby.js"></script>
+	<script src="gameplay-golden.js"></script>
+	<script src="security.js"></script>
 	<script src="report.js"></script>
 </body>
 </html>

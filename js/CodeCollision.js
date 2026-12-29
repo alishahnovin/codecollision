@@ -64,7 +64,7 @@ class CodeCollision
 			hostContainer.appendChild(CodeCollision.InGameOptions);
 			
 			let fullScreenBtn = document.createElement("button");
-			fullScreenBtn.innerHTML = '&#8689;';
+			fullScreenBtn.textContent = '\u21F1';
 			fullScreenBtn.title = 'Toggle full-screen mode';
 			fullScreenBtn.onclick = function() { CodeCollision.ToggleFullScreen(true); };
 			CodeCollision.InGameOptions.appendChild(fullScreenBtn);
@@ -77,7 +77,7 @@ class CodeCollision
 			}
 			
 			let skipBtn = document.createElement("button");
-			skipBtn.innerHTML = '&#187;';
+			skipBtn.textContent = '\u00BB';
 			skipBtn.title = 'Skip Match';
 			skipBtn.onclick = function() {
 				if (confirm("Skip this match?"))
@@ -88,7 +88,7 @@ class CodeCollision
 			CodeCollision.InGameOptions.appendChild(skipBtn);
 			
 			let stopBtn = document.createElement("button");
-			stopBtn.innerHTML = '&#215;';
+			stopBtn.textContent = '\u00D7';
 			stopBtn.title = 'End Game';
 			stopBtn.onclick = function() {
 				if (confirm("End all rounds?"))
@@ -181,10 +181,12 @@ class CodeCollision
 	static LoadStrategies(e)
 	{
 		let filesToLoad = 0;
-		let filesLoaded = 0;
+		let filesProcessed = 0;
+		let filesAccepted = 0;
+		const rejected = [];
 		for(let i=0;i<e.target.files.length;i++)
 		{
-			var file = e.target.files[i];
+			const file = e.target.files[i];
 			if (!file)
 			{
 				continue;
@@ -193,36 +195,68 @@ class CodeCollision
 			reader.onload = function(e)
 			{
 				try {
-				var contents = e.target.result;
-				var script = document.createElement("script");
-				script.textContent = 'try { ' + contents + ' } catch(e) { console.log("Failed to load file: " + e); }';
-				document.body.appendChild(script);
-				filesLoaded++;
+					const contents = e.target.result;
+					const verdict = StrategyRules.check(contents, CodeCollision.Strategies.map(function(type) { return type.name; }));
+					if (!verdict.ok)
+					{
+						rejected.push(file.name + ": " + verdict.error);
+					}
+					else
+					{
+						var script = document.createElement("script");
+						script.textContent = 'try {\n' + contents + '\n} catch(e) { console.log("Failed to load file: " + e); }';
+						document.body.appendChild(script);
+						filesAccepted++;
+					}
 				} catch(e) { console.log("Failed to load file: " + e); }
+				filesProcessed++;
 			};
+			reader.onerror = function() { rejected.push(file.name + ": could not be read"); filesProcessed++; };
 			filesToLoad++;
 			reader.readAsText(file);
 		}
 		
 		var loadStrategyTimer = setInterval(function()
 		{
-			if (filesLoaded>0 && filesLoaded==filesToLoad && CodeCollision.Strategies.length>0)
+			if (filesProcessed==filesToLoad)
 			{
 				clearInterval(loadStrategyTimer);
 				
-				if (CodeCollision.Editor.enabled)
+				if (filesAccepted>0 && CodeCollision.Strategies.length>0)
 				{
-					CodeCollision.Editor.refreshStrategySelection(true);
-				} else {
-					CodeCollision.PresentGameOptions();
+					if (CodeCollision.Editor.enabled)
+					{
+						CodeCollision.Editor.refreshStrategySelection(true);
+					} else {
+						CodeCollision.PresentGameOptions();
+					}
+				}
+				if (rejected.length>0)
+				{
+					CodeCollision.ReportRejectedStrategies(rejected);
 				}
 			}
 		}, 100);
 	}
 	
+	static ReportRejectedStrategies(rejected)
+	{
+		const message = "Strategy not loaded.\n" + rejected.join("\n");
+		console.log(message);
+		alert(message);
+	}
+	
+	static CreateElement(tag, text, className)
+	{
+		const element = document.createElement(tag);
+		element.textContent = text;
+		if (className) { element.className = className; }
+		return element;
+	}
+	
 	static PresentHeader()
 	{
-		CodeCollision.Container.innerHTML = '';
+		CodeCollision.Container.textContent = '';
 		var img = document.createElement('img');
 		img.src = "assets/smalllogo.png";
 		CodeCollision.Container.appendChild(img);
@@ -263,7 +297,7 @@ class CodeCollision
 	static PresentGameOptions()
 	{
 		CodeCollision.Game = null;
-		CodeCollision.Container.innerHTML = '';
+		CodeCollision.Container.textContent = '';
 		
 		CodeCollision.Container.className = "gameContainer";
 		
@@ -303,7 +337,7 @@ class CodeCollision
 			
 			let selectAllSpan = document.createElement("div");
 			selectAllSpan.className = "label";
-			selectAllSpan.innerHTML = '<strong>Select All</strong>';
+			selectAllSpan.appendChild(CodeCollision.CreateElement('strong', 'Select All'));
 			
 			let selectAll = document.createElement("input");
 			selectAll.type="checkbox";
@@ -339,7 +373,7 @@ class CodeCollision
 				
 				let span = document.createElement("div");
 				span.className = "label";
-				span.innerHTML = CodeCollision.Strategies[i].label;
+				span.textContent = CodeCollision.Strategies[i].label;
 				
 				let input = document.createElement("input");
 				input.id = CodeCollision.Strategies[i].label;
@@ -376,13 +410,13 @@ class CodeCollision
 		}
 		
 		var editStrategiesBtn = document.createElement("button");
-		editStrategiesBtn.innerHTML = "Edit";
+		editStrategiesBtn.textContent = "Edit";
 		editStrategiesBtn.className = "editBtn";
 		editStrategiesBtn.onclick = function() { CodeCollision.ToggleEditMode(true); };
 		CodeCollision.Container.appendChild(editStrategiesBtn);
 		
 		var loadStrategiesBtn = document.createElement("button");
-		loadStrategiesBtn.innerHTML = "Load";
+		loadStrategiesBtn.textContent = "Load";
 		loadStrategiesBtn.className = "loadBtn";
 		loadStrategiesBtn.onclick = function() { CodeCollision.BrowseLocalFiles(); }
 		CodeCollision.Container.appendChild(loadStrategiesBtn);
@@ -456,16 +490,14 @@ class CodeCollision
 		CodeCollision.CompetingStrategies[team1.label].hasCompeted = true;
 		CodeCollision.CompetingStrategies[team2.label].hasCompeted = true;
 		
-		CodeCollision.Container.innerHTML = '';
+		CodeCollision.Container.textContent = '';
 		if(CodeCollision.Rounds.length>1)
 		{
-			var h2 = document.createElement('h2');
-			h2.innerHTML = 'Round '+(CodeCollision.CurrentRound+1)+' of '+CodeCollision.Rounds.length;
-			CodeCollision.Container.appendChild(h2);
+			CodeCollision.Container.appendChild(CodeCollision.CreateElement('h2', 'Round '+(CodeCollision.CurrentRound+1)+' of '+CodeCollision.Rounds.length));
 		}
 		
 		var h1 = document.createElement('h1');
-		h1.innerHTML = '<span class="home">'+team1.label+'</span> vs. <span class="away">'+team2.label+'</span>';
+		h1.append(CodeCollision.CreateElement('span', team1.label, 'home'), ' vs. ', CodeCollision.CreateElement('span', team2.label, 'away'));
 		CodeCollision.Container.appendChild(h1);
 		
 		document.title = ("code / collision: " + CodeCollision.GameType.label + " - " + team1.label + " vs. " + team2.label).toLowerCase();
@@ -475,7 +507,7 @@ class CodeCollision
 	
 	static HideLeaderBoard()
 	{
-		CodeCollision.LeaderBoard.innerHTML = '';
+		CodeCollision.LeaderBoard.textContent = '';
 		CodeCollision.LeaderBoard.style.display = 'none';
 	}
 	
@@ -497,7 +529,7 @@ class CodeCollision
 	
 	static PresentLeaderBoard()
 	{
-		CodeCollision.LeaderBoard.innerHTML = '';
+		CodeCollision.LeaderBoard.textContent = '';
 		var leaders = [];
 		for(var strategy in CodeCollision.CompetingStrategies)
 		{
@@ -507,33 +539,34 @@ class CodeCollision
 			}
 		}
 		
-		var h2 = document.createElement('h2');
-		h2.innerHTML = 'Leader Board';
-		CodeCollision.LeaderBoard.appendChild(h2);
+		CodeCollision.LeaderBoard.appendChild(CodeCollision.CreateElement('h2', 'Leader Board'));
 		
 		var table = document.createElement('table');
-		table.innerHTML = '<tr><td colspan="2"><strong>Strategy</strong></td><td><strong>Wins</strong></td></tr>';
+		const header = table.insertRow();
+		const strategyHeader = header.insertCell();
+		strategyHeader.colSpan = 2;
+		strategyHeader.appendChild(CodeCollision.CreateElement('strong', 'Strategy'));
+		header.insertCell().appendChild(CodeCollision.CreateElement('strong', 'Wins'));
 		CodeCollision.LeaderBoard.appendChild(table);
 		
 		leaders.sort(function(a,b) { return b.wins - a.wins; });
 		for(let i=0;i<leaders.length;i++)
 		{
 			const oi=i;
-			var code = '<tr><td>'+(i+1)+'</td>';
-			code += '<td>';
-			code += leaders[i].label;
+			const row = table.insertRow();
+			row.insertCell().textContent = i+1;
+			const names = [leaders[i].label];
 			for(let j=i+1;j<leaders.length;j++)
 			{
 				if (leaders[j].wins!=leaders[i].wins)
 				{
 					break;
 				}
-				code += ", "+leaders[j].label;
+				names.push(leaders[j].label);
 				i++;
 			}
-			code += '</td>';
-			code += '<td>'+leaders[oi].wins+'</td></tr>';
-			table.innerHTML += code;
+			row.insertCell().textContent = names.join(", ");
+			row.insertCell().textContent = leaders[oi].wins;
 		}
 		CodeCollision.LeaderBoard.style.display = leaders.length>0? 'block' : 'none';
 	}
@@ -550,10 +583,15 @@ class CodeCollision
 		
 		CodeCollision.ShowInGameOptions(false);
 		CodeCollision.Container.className = "gameContainer";
-		CodeCollision.Container.innerHTML = '';
-		var h1 = document.createElement('h1');49
+		CodeCollision.Container.textContent = '';
+		var h1 = document.createElement('h1');
 		let h1Class = CodeCollision.Game.winner && CodeCollision.Game.winner == CodeCollision.Game.homeTeam.strategy? 'home' : 'away';
-		h1.innerHTML = CodeCollision.Game.winner? '<span class="'+h1Class+'">'+CodeCollision.Game.winner.label + '</span> wins!' : 'Game ended in draw';
+		if (CodeCollision.Game.winner)
+		{
+			h1.append(CodeCollision.CreateElement('span', CodeCollision.Game.winner.label, h1Class), ' wins!');
+		} else {
+			h1.textContent = 'Game ended in draw';
+		}
 		CodeCollision.Game.stop();
 		if (CodeCollision.Game.winner)
 		{
@@ -624,7 +662,7 @@ class CodeCollision
 			CodeCollision.Game.stop();
 		}
 		
-		CodeCollision.Container.innerHTML = '';
+		CodeCollision.Container.replaceChildren();
 		CodeCollision.HideLeaderBoard();
 		const fullScreen = CodeCollision.GetIsFullScreen();
 		CodeCollision.ShowInGameOptions(!fullScreen && !CodeCollision.Editor.enabled && !CodeCollision.IsDemo);

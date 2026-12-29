@@ -34,8 +34,9 @@ function addScripts(srcs, onComplete)
 	document.head.appendChild(script);
 }
 require([
-'https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js',
+'js/StrategyRules.js',
 'js/CodeCollision.js',
+'js/CodeArea.js',
 'js/Editor.js',
  'js/Generics/Game.js',
  'js/Generics/Field.js',

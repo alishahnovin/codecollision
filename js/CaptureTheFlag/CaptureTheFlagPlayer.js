@@ -49,7 +49,7 @@ class CaptureTheFlagPlayer extends Player
 		let position = this.getVectorToPoint(this);
 		
 		var strategy = new this.strategy();
-		var strategyResult = strategy.execute({
+		var strategyResult = Strategy.Sanitize(strategy.execute({
 			id:this.id,
 			position: { x: position.x, y: position.y },
 			field: { width:this.game.field.width, height:this.game.field.height }, //zero origin everything
@@ -59,7 +59,7 @@ class CaptureTheFlagPlayer extends Player
 			otherFlag : this.getVectorToPoint(otherFlag),
 			ownScore : ownScore,
 			otherScore : otherScore
-		});
+		}));
 		var power = Math.max(0, Math.min(this.maxpower, strategyResult.power/10));
 		
 		this.angle = this.isMirrored? 180+strategyResult.angle : strategyResult.angle*-1;

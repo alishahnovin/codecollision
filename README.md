@@ -68,7 +68,7 @@ Right now, the idea is anyone to host their own "events." That is:
 1.  Grab the code / collision repo.
 2. Launch codecollision.html in the top level directory.
 3. Select one of the games from the drop-down list.
-4. Hit **Edit** to use the built-in  [Ace Editor ](https://ace.c9.io/ "Ace Editor ") to build your strategy.
+4. Hit **Edit** to use the built-in editor to build your strategy.
 5. You can test your strategy in real-time by hitting **Run**.
 6. When you are happy with your strategy hit **Export** to save your strategy as a .JS file.
 7. You can then load your strategy and others on the game screen by clicking **Load**.
@@ -76,6 +76,17 @@ Right now, the idea is anyone to host their own "events." That is:
 
 # Running the tests
 Open `tests/index.html` directly in a browser. The standalone test page covers shared classes, current game types, and browser rendering without a build step, external packages, or network access.
+
+`sh tools/check.sh` runs that page and the project principle checks in a headless browser.
+
+# Contributing and fair play
+Read [GUARDRAILS.md](GUARDRAILS.md) (AI agents start at [AGENTS.md](AGENTS.md)): competitors change only strategy files, and every commit must pass the tests and principle checks. Enable the hook once per clone:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+The game runs entirely offline. The bundled Didact Gothic font has its own [license](assets/fonts/DidactGothic-OFL.txt).
 
 # Check out a demo
 [![code / collision demo](https://www.codecollision.dev/video.png)](https://www.youtube.com/watch?v=89jUgw39IP8)

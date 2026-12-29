@@ -1,0 +1,4 @@
+# Shell scripts must keep Unix line endings on every platform.
+*.sh text eol=lf
+.githooks/* text eol=lf
+*.ttf binary

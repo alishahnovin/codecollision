@@ -1,0 +1,35 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      # No third-party actions or packages: plain git and the preinstalled Chrome.
+      - name: Fetch the repository
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --quiet .
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
+            fetch --quiet --no-tags "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_REF" \
+            ${{ github.event.pull_request.base.sha }}
+          git checkout --quiet "$GITHUB_SHA"
+
+      - name: Protect game and platform files
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+        run: |
+          # Use the guard from the target branch so a pull request cannot rewrite it.
+          git show "${{ github.event.pull_request.base.sha }}:tools/guard.sh" > "$RUNNER_TEMP/guard.sh"
+          changed=$(git diff --name-only --no-renames "${{ github.event.pull_request.base.sha }}" "$GITHUB_SHA")
+          sh "$RUNNER_TEMP/guard.sh" $changed
+
+      - name: Tests and principles
+        run: sh tools/check.sh

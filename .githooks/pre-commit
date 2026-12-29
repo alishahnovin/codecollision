@@ -1,0 +1,6 @@
+#!/bin/sh
+# Enable once per clone:  git config core.hooksPath .githooks
+set -e
+root=$(git rev-parse --show-toplevel)
+sh "$root/tools/guard.sh"
+sh "$root/tools/check.sh" --staged

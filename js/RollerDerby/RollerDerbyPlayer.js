@@ -76,7 +76,7 @@ class RollerDerbyPlayer extends GameObject
 		const field = this.game.field;
 		
 		var strategy = new this.strategy();
-		var strategyResult = strategy.execute({
+		var strategyResult = Strategy.Sanitize(strategy.execute({
 			id: this.id,
 			position: this.getPosition(this),
 			field: { width: field.width, height: field.height, innerRadius: field.innerRadius,
@@ -86,7 +86,7 @@ class RollerDerbyPlayer extends GameObject
 			closest: byDistance[0],
 			furthest: byDistance[byDistance.length - 1],
 			leader: byProgress[0]
-		});
+		}));
 		var power = Math.max(0, Math.min(this.maxpower, strategyResult.power/10));
 		
 		this.angle = this.getHeading() + strategyResult.angle;

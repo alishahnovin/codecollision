@@ -29,7 +29,6 @@ class Editor
 		this.resizer.resizeMove = function(e)
 		{
 			this.editor.Container.style.height = (this.editor.Container.startHeight + this.editor.Container.startY - e.clientY) + 'px';
-			this.editor.editor.resize();
 		};
 		this.resizer.resizeStop = function(e)
 		{
@@ -45,13 +44,9 @@ class Editor
 		};
 		this.resizer.addEventListener('mousedown', this.resizer.resizeStart, false);
 		
-		let editor = document.createElement("div");
-		editor.id = 'editor';
 		document.body.appendChild(this.Container);
-		this.Container.appendChild(editor);
-		this.editor = ace.edit("editor");
-		this.editor.setTheme("ace/theme/chrome");
-		this.editor.session.setMode("ace/mode/javascript");
+		this.editor = new CodeArea('editor');
+		this.Container.appendChild(this.editor.element);
 
 		this.console = document.createElement("div");
 		this.console.className = "console";
@@ -85,7 +80,7 @@ class Editor
 		let testBtn = document.createElement("button");
 		testBtn.className = 'testBtn';
 		testBtn.title = 'Run';
-		testBtn.innerHTML = 'Run';
+		testBtn.textContent = 'Run';
 		testBtn.editor = this;
 		testBtn.onclick = function() { this.editor.runStrategyTest(); };
 		toolbar.appendChild(testBtn);
@@ -93,7 +88,7 @@ class Editor
 		let saveBtn = document.createElement("button");
 		saveBtn.className = 'saveBtn';
 		saveBtn.title = 'Export';
-		saveBtn.innerHTML = 'export';
+		saveBtn.textContent = 'export';
 		saveBtn.editor = this;
 		saveBtn.onclick = function() { this.editor.save(); };
 		toolbar.appendChild(saveBtn);
@@ -101,7 +96,7 @@ class Editor
 		let closeBtn = document.createElement("button");
 		closeBtn.className = 'closeBtn';
 		closeBtn.title = 'Close';
-		closeBtn.innerHTML = 'Close';
+		closeBtn.textContent = 'Close';
 		closeBtn.editor = this;
 		closeBtn.onclick = function() { this.editor.hide(); };
 		toolbar.appendChild(closeBtn);
@@ -157,7 +152,7 @@ class Editor
 			return;
 		}
 		
-		this.strategySelection.innerHTML = '';
+		this.strategySelection.textContent = '';
 		
 		let newItem = document.createElement("option");
 		newItem.className = 'bold';
@@ -256,14 +251,14 @@ class Editor
 		else if (this.lastMessage==msg)
 		{
 			this.lastMessageCount++;
-			this.lastMessagePlaceholder.innerHTML = '&nbsp;('+this.lastMessageCount+')';
+			this.lastMessagePlaceholder.textContent = '\u00a0('+this.lastMessageCount+')';
 			return;
 		}
 		
 		this.lastMessageCount=1;
 		let entry = document.createElement("p");
 		entry.style = 'color:'+color;
-		entry.innerHTML = '&nbsp;>&nbsp;'+msg;
+		entry.textContent = '\u00a0>\u00a0'+msg;
 		this.lastMessagePlaceholder = document.createElement("span");
 		entry.appendChild(this.lastMessagePlaceholder);
 		this.console.appendChild(entry);
@@ -279,7 +274,7 @@ class Editor
 	
 	show()
 	{
-		this.console.innerHTML = '';
+		this.console.textContent = '';
 		this.strategies = [];
 		this.defaultStrategy = CodeCollision.GameTypes[CodeCollision.GameType.label].baseStrategy;
 		this.defaultStrategy.label = this.defaultName;
@@ -318,26 +313,38 @@ class Editor
 		let label = this.strategyNameInput.value;
 		this.output("Compiling "+label+"...");
 		
-		var annot = this.editor.getSession().getAnnotations();
-
-		for (var key in annot)
-		{
-			if (annot.hasOwnProperty(key) && annot[key].type=='error')
-			{
-				this.output(annot[key].text + "on line " + " " + annot[key].row);
-				return;
-			}
-		}
-		
 		this.testStrategy = false;
 	
 		this.editsCount++;	
 		var strategyType = this.strategyNameInput.value+this.editsCount;
 		var strategyCode = this.getCode(strategyType);
+		
+		const verdict = StrategyRules.check(strategyCode, CodeCollision.Strategies.map(function(type) { return type.name; }));
+		if (!verdict.ok)
+		{
+			this.output(new Error(verdict.error));
+			return;
+		}
+		
+		let compileError = false;
+		const captureCompileError = (event) => {
+			// getCode() adds three lines above the editor contents.
+			compileError = event.message + ' (line ' + (event.lineno - 3) + ')';
+			event.preventDefault();
+		};
+		
 		try {
 			var script = document.createElement("script");
 			script.textContent = strategyCode;
+			window.addEventListener('error', captureCompileError);
 			document.body.appendChild(script);
+			window.removeEventListener('error', captureCompileError);
+			
+			if (compileError)
+			{
+				this.output(new Error(compileError));
+				return;
+			}
 			
 			for(let i=0;i<CodeCollision.Strategies.length;i++)
 			{

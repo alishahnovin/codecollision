@@ -47,7 +47,7 @@ class SoccerPlayer extends Player
 		let otherScore = this.team==this.game.homeTeam? this.game.awayTeam.score : this.game.homeTeam.score;
 		
 		this.strategyImplementation = new this.strategy();
-		let strategyResult = this.strategyImplementation.execute({
+		let strategyResult = Strategy.Sanitize(this.strategyImplementation.execute({
 			id:this.id,
 			position: { x: this.isMirrored? this.game.field.width-(this.x-this.game.field.x) : this.x-this.game.field.x, y:this.y-this.game.field.y },
 			field: { width:this.game.field.width, height:this.game.field.height }, //zero origin everything
@@ -58,7 +58,7 @@ class SoccerPlayer extends Player
 			otherGoal : otherGoal,
 			ownScore : ownScore,
 			otherScore : otherScore
-		});
+		}));
 		let power = Math.max(0, Math.min(this.maxpower, strategyResult.power/10));
 		
 		this.angle = this.isMirrored? 180+strategyResult.angle : strategyResult.angle*-1;

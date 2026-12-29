@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Project principles</title>
+	<style>
+		body { font: 16px/1.5 Arial, sans-serif; margin: 2rem auto; max-width: 900px; padding: 0 1rem; }
+		.pass { color: #176b36; }
+		.fail { color: #a52222; }
+		pre { white-space: pre-wrap; margin: 0.25rem 0; }
+		[hidden] { display: none; }
+	</style>
+</head>
+<body>
+	<h1>Project principles</h1>
+	<p>Run with <code>sh tools/check.sh</code>; this page needs the file list and local file access that the script provides.</p>
+	<p id="summary" aria-live="polite">Checking…</p>
+	<p id="next-steps" hidden>Fix the listed violations. The principles are described in GUARDRAILS.md.</p>
+	<ol id="results"></ol>
+	<script src="bootstrap.js"></script>
+	<script src="../js/StrategyRules.js"></script>
+	<script src="file-manifest.js"></script>
+	<script src="principles.js"></script>
+	<script src="report.js"></script>
+</body>
+</html>

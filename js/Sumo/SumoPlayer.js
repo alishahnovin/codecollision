@@ -38,13 +38,13 @@ class SumoPlayer extends GameObject
 		
 		var position = this.getVectorToPoint(this);
 		var strategy = new this.strategy();
-		var strategyResult = strategy.execute({
+		var strategyResult = Strategy.Sanitize(strategy.execute({
 			id:this.id,
 			position: { x: position.x, y: position.y },
 			field: { radius:this.game.field.radius }, //zero origin everything
 			teamMates: teamMates,
 			otherTeam: otherTeam,
-		});
+		}));
 		var power = Math.max(0, Math.min(this.maxpower, strategyResult.power/10));
 
 		this.angle = this.isMirrored? 180+strategyResult.angle : strategyResult.angle*-1;
