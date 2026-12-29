@@ -41,7 +41,8 @@ test("All registered game types construct and render in a local browser", functi
 		{ type: SoccerSMLGame, objectCount: 7 },
 		{ type: CaptureTheFlagGame, objectCount: 8 },
 		{ type: FloorIsLavaGame, objectCount: 6 },
-		{ type: SumoGame, objectCount: 6 }
+		{ type: SumoGame, objectCount: 6 },
+		{ type: RollerDerbyGame, objectCount: 6 }
 	];
 	for (var i = 0; i < games.length; i++)
 	{
@@ -51,11 +52,11 @@ test("All registered game types construct and render in a local browser", functi
 		assert(game.canvas.getContext("2d"));
 		game.redraw();
 	}
-	assertEqual(CodeCollision.registeredGames.length, 6);
+	assertEqual(CodeCollision.registeredGames.length, 7);
 });
 
 test("Browser canvas rendering draws game objects for each game type", function() {
-	var types = [SoccerGame, SoccerChessGame, SoccerSMLGame, CaptureTheFlagGame, FloorIsLavaGame, SumoGame];
+	var types = [SoccerGame, SoccerChessGame, SoccerSMLGame, CaptureTheFlagGame, FloorIsLavaGame, SumoGame, RollerDerbyGame];
 	for (var i = 0; i < types.length; i++)
 	{
 		var game = createGame(types[i]);

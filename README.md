@@ -81,6 +81,8 @@ Open `tests/index.html` directly in a browser. The standalone test page covers s
 [![code / collision demo](https://www.codecollision.dev/video.png)](https://www.youtube.com/watch?v=89jUgw39IP8)
 
 # Release Notes
+**[2026-12-29]** - Added Roller Derby: skate around a rink-shaped track, bounce the other team to slow them down, and be first to get a player back across the line. Unlike the other games, angles follow the track: 0 is forward, 90 is toward the inner wall, -90 is toward the outer wall, and 180 is backwards.
+
 **[2021-12-19]** - After a few tournaments, I decided to add a new game: Basically 'soccer' only with different player masses. Participants can choose their team-makeup.
 
 **[2021-11-11]** - code / collision is in pre-release. There's some definite code-cleanup that can be done, but in the interest of proving the concept, I'm making this available to a limited audience to help identify any issues, and where we can hopefully run an actual event together.

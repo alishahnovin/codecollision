@@ -7,5 +7,6 @@ var CodeCollision = {
 		return gameInfo;
 	},
 	FinishMatch: function() { this.finishCount++; },
+	Register: function() {},
 	Log: function(error) { throw error; }
 };
