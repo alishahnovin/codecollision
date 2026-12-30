@@ -5,6 +5,7 @@
 	var GOLDEN = {
 		"Capture the Flag": "3f5c10d8 db77d9ef",
 		"Floor is Lava": "39442b2c b19c78e1",
+		"King of the Hill": "ede59d77 4e3504",
 		"Roller Derby": "82296f6b 6be8dda1",
 		"Soccer": "7e442e4 5930893e",
 		"Soccer Chess": "302103f0 8d1581bf",

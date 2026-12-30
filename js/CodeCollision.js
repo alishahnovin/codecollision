@@ -23,6 +23,7 @@ class CodeCollision
 	{
 		'Capture the Flag':'CaptureTheFlag',
 		'Floor is Lava':'FloorIsLava',
+		'King of the Hill':'KingOfTheHill',
 		'Roller Derby':'RollerDerby',
 		'Soccer':'Soccer',
 		'Soccer Chess':'SoccerChess',
