@@ -43,7 +43,7 @@ test("All registered game types construct and render in a local browser", functi
 		{ type: SoccerGame, objectCount: 7 },
 		{ type: SoccerChessGame, objectCount: 7 },
 		{ type: SoccerSMLGame, objectCount: 7 },
-		{ type: CaptureTheFlagGame, objectCount: 8 },
+		{ type: CaptureTheFlagGame, objectCount: 6 },
 		{ type: FloorIsLavaGame, objectCount: 6 },
 		{ type: SumoGame, objectCount: 6 },
 		{ type: RollerDerbyGame, objectCount: 6 }
@@ -229,7 +229,8 @@ test("Capture-the-Flag players expose their flag strategy result as movement", f
 test("Capture-the-Flag scoring at match point stops and declares the winner", function() {
 	var game = createGame(CaptureTheFlagGame);
 	game.awayTeam.score = game.maxScore - 1;
-	game.homeTeam.flag.x = game.awayTeam.regionX + 1;
+	game.homeTeam.flag.holder = game.awayTeam.players[0];
+	game.awayTeam.players[0].x = game.field.x + game.field.width - 20;
 	var stopped = attachTimer(game);
 	CodeCollision.finishCount = 0;
 	game.checkGameConditions();

@@ -10,9 +10,15 @@ class CaptureTheFlagPlayer extends Player
 		this.strategy = params.strategy;
 	}
 	
+	reset()
+	{
+		this.roundsOut = 0;
+		super.reset();
+	}
+	
 	setDirection()
 	{
-		if (this.strategy===undefined)
+		if (this.strategy===undefined || this.roundsOut)
 		{
 			return { x:this.x, vx:0, y:this.y, vy:0 };
 		}
@@ -34,6 +40,8 @@ class CaptureTheFlagPlayer extends Player
 			let otherFlagVector = this.game.players[i].getVectorToPoint(otherFlag);
 			playerVector.ownFlag = { angle: ownFlagVector.angle, distance: ownFlagVector.distance };
 			playerVector.otherFlag = { angle: otherFlagVector.angle, distance: otherFlagVector.distance };
+			playerVector.hasFlag = ownFlag.holder === this.game.players[i] || otherFlag.holder === this.game.players[i];
+			playerVector.roundsOut = this.game.players[i].roundsOut ?? 0;
 			if (this.game.players[i].team == this.team)
 			{
 				teamMates.push(playerVector);
@@ -52,11 +60,12 @@ class CaptureTheFlagPlayer extends Player
 		var strategyResult = Strategy.Sanitize(strategy.execute({
 			id:this.id,
 			position: { x: position.x, y: position.y },
-			field: { width:this.game.field.width, height:this.game.field.height }, //zero origin everything
+			field: { width:this.game.field.width, height:this.game.field.height, endZone:this.game.endZoneWidth }, //zero origin everything
 			teamMates: teamMates,
 			otherTeam: otherTeam,
-			ownFlag: this.getVectorToPoint(ownFlag),
-			otherFlag : this.getVectorToPoint(otherFlag),
+			hasFlag: otherFlag.holder === this,
+			ownFlag: Object.assign(this.getVectorToPoint(ownFlag), { carried: !!ownFlag.holder }),
+			otherFlag : Object.assign(this.getVectorToPoint(otherFlag), { carried: !!otherFlag.holder }),
 			ownScore : ownScore,
 			otherScore : otherScore
 		}));

@@ -3,7 +3,7 @@
 // Only a maintainer making an intentional gameplay change may update GOLDEN.
 (function() {
 	var GOLDEN = {
-		"Capture the Flag": "659c879e a353bdc3",
+		"Capture the Flag": "3f5c10d8 db77d9ef",
 		"Floor is Lava": "39442b2c b19c78e1",
 		"Roller Derby": "82296f6b 6be8dda1",
 		"Soccer": "7e442e4 5930893e",

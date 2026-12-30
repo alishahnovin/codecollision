@@ -17,11 +17,12 @@ class CaptureTheFlagStrategy extends Strategy
 	({
 		id, //Represents the player on the field (-1, 0, 1)
 		position, // { x, y }
-		field, // { width, height }
-		teamMates, // [ {angle, distance, x, y, ownFlag:{angle, distance}, otherFlag:{angle, distance} } ]
-		otherTeam, // [ {angle, distance, x, y, ownFlag:{angle, distance}, otherFlag:{angle, distance} } ]
-		ownFlag, // {angle, distance, x, y}
-		otherFlag, //{angle, distance, x, y}
+		field, // { width, height, endZone } endZone is the depth of the scoring strip at each end
+		teamMates, // [ {angle, distance, x, y, ownFlag:{angle, distance}, otherFlag:{angle, distance}, hasFlag, roundsOut } ]
+		otherTeam, // [ {angle, distance, x, y, ownFlag:{angle, distance}, otherFlag:{angle, distance}, hasFlag, roundsOut } ]
+		ownFlag, // {angle, distance, x, y, carried}
+		otherFlag, //{angle, distance, x, y, carried}
+		hasFlag, // true while this player carries the other team's flag
 		ownScore,  //0, 1, 2, or 3 (game over)
 		otherScore  //0, 1, 2, or 3 (game over)
 	})
