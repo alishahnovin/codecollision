@@ -5,7 +5,7 @@
 	var BASES = [
 		"SoccerStrategy", "SoccerSMLStrategy", "CaptureTheFlagStrategy",
 		"FloorIsLavaStrategy", "SumoStrategy", "RollerDerbyStrategy", "KingOfTheHillStrategy",
-		"CrokinoleStrategy"
+		"CrokinoleStrategy", "LaserTagStrategy"
 	];
 
 	// Never allowed anywhere, including as property names.

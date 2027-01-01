@@ -7,6 +7,7 @@
 		"Crokinole": "152b5690 6f5d1977",
 		"Floor is Lava": "39442b2c b19c78e1",
 		"King of the Hill": "ede59d77 4e3504",
+		"Laser Tag": "ada0d3ac 8a3808e4",
 		"Roller Derby": "82296f6b 6be8dda1",
 		"Soccer": "7e442e4 5930893e",
 		"Soccer Chess": "302103f0 8d1581bf",
@@ -77,7 +78,7 @@
 			for (var tick = 1; tick <= ticks && CodeCollision.finishCount === finished; tick++)
 			{
 				game.paused = false;
-				game.tick();
+				game.tick(tick * 10);
 				if (tick % 100 === 0 || CodeCollision.finishCount !== finished)
 				{
 					snapshots.push([tick, game.homeTeam.score, game.awayTeam.score].concat(game.objects.map(function(object) {

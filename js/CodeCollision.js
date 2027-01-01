@@ -25,6 +25,7 @@ class CodeCollision
 		'Crokinole':'Crokinole',
 		'Floor is Lava':'FloorIsLava',
 		'King of the Hill':'KingOfTheHill',
+		'Laser Tag':'LaserTag',
 		'Roller Derby':'RollerDerby',
 		'Soccer':'Soccer',
 		'Soccer Chess':'SoccerChess',

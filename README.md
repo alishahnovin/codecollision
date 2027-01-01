@@ -57,6 +57,37 @@ class mySoccerStrategy extends SoccerStrategy
 }
 ```
 
+# Laser Tag
+
+Select **Laser Tag** in `codecollision.html`, then load
+`strategies/LaserTag/AimAtOpponents.js` and `strategies/LaserTag/RandomLaserTag.js`
+to try the aiming example against the random baseline.
+
+Two teams of three play in a connected rectangular maze with multiple routes.
+Players bounce off walls. Eliminating the opposing team wins a round; the first
+team to two round wins takes the match. Each round has a 120-second limit:
+more survivors wins, while ties replay. Each new round or replay generates a
+fresh maze and resets all players.
+
+Extend `LaserTagStrategy` and register with `CodeCollision.Register(this)`.
+Each decision receives `id` (`"1"`, `"2"`, `"3"`), `position`, `field`
+(`width`, `height`, `playerRadius`), `walls`, `teamMates`, `otherTeam`,
+`ownScore` and `otherScore`. Walls are detached rectangles
+`{ x, y, width, height }` in field-relative coordinates, mirrored in x for away.
+Player vectors contain `id, angle, distance, x, y`. Angles use the normal
+team-relative convention.
+
+Return `{ angle, power, blastLaser, blastAngle }`; firing is optional.
+Movement arrows display for 800 ms, then players move and stop. After another
+800 ms, simultaneous yellow laser beams appear for 800 ms. The first wall or
+player blocks a beam, including teammates. Hit players are removed, leaving
+translucent outlines until the round ends. Beams clear for 800 ms before the
+next decision. Timeouts during a turn wait until its animation finishes.
+
+The aiming example selects the nearest clear opponent, holds still and fires.
+Without a clear shot it repositions randomly. It does not predict moving
+opponents or provide full maze navigation.
+
 # How do I compete?
 Right now, the idea is anyone to host their own "events." That is:
 1. Get a bunch of coders together,

@@ -48,7 +48,8 @@ test("All registered game types construct and render in a local browser", functi
 		{ type: SumoGame, objectCount: 6 },
 		{ type: RollerDerbyGame, objectCount: 6 },
 		{ type: KingOfTheHillGame, objectCount: 6 },
-		{ type: CrokinoleGame, objectCount: 10, playerCount: 10 }
+		{ type: CrokinoleGame, objectCount: 10, playerCount: 10 },
+		{ type: LaserTagGame, objectCount: 6 }
 	];
 	for (var i = 0; i < games.length; i++)
 	{
@@ -58,7 +59,7 @@ test("All registered game types construct and render in a local browser", functi
 		assert(game.canvas.getContext("2d"));
 		game.redraw();
 	}
-	assertEqual(Object.values(CodeCollision.GameTypes).filter(function(info) { return info.hasLaunched; }).length, 9);
+	assertEqual(Object.values(CodeCollision.GameTypes).filter(function(info) { return info.hasLaunched; }).length, 10);
 });
 
 test("Browser canvas rendering draws game objects for each game type", function() {
