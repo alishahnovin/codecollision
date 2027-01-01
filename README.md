@@ -92,6 +92,8 @@ The game runs entirely offline. The bundled Didact Gothic font has its own [lice
 [![code / collision demo](https://www.codecollision.dev/video.png)](https://www.youtube.com/watch?v=89jUgw39IP8)
 
 # Release Notes
+**[2026-12-31]** - Added Crokinole: two teams of five shoot from the edge of a round board, past eight pegs, into the center hole. A piece that falls into the gutter is out, and the most pieces sunk wins. Angle 0 aims at the hole, 90 is left, -90 is right and 180 is away, and power 100 gets about half way there from the opening spot.
+
 **[2026-12-30]** - Added King of the Hill: touch the crown to become king, and bump the king to take it. A team's clock runs while one of its players is king, including between turns, and the longer total wins the 90 second match.
 
 **[2026-12-29]** - Added Roller Derby: skate around a rink-shaped track, bounce the other team to slow them down, and be first to get a player back across the line. Unlike the other games, angles follow the track: 0 is forward, 90 is toward the inner wall, -90 is toward the outer wall, and 180 is backwards.

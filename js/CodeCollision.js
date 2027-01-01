@@ -22,6 +22,7 @@ class CodeCollision
 	static GameTypes =
 	{
 		'Capture the Flag':'CaptureTheFlag',
+		'Crokinole':'Crokinole',
 		'Floor is Lava':'FloorIsLava',
 		'King of the Hill':'KingOfTheHill',
 		'Roller Derby':'RollerDerby',

@@ -4,6 +4,7 @@
 (function() {
 	var GOLDEN = {
 		"Capture the Flag": "3f5c10d8 db77d9ef",
+		"Crokinole": "152b5690 6f5d1977",
 		"Floor is Lava": "39442b2c b19c78e1",
 		"King of the Hill": "ede59d77 4e3504",
 		"Roller Derby": "82296f6b 6be8dda1",

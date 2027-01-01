@@ -47,21 +47,22 @@ test("All registered game types construct and render in a local browser", functi
 		{ type: FloorIsLavaGame, objectCount: 6 },
 		{ type: SumoGame, objectCount: 6 },
 		{ type: RollerDerbyGame, objectCount: 6 },
-		{ type: KingOfTheHillGame, objectCount: 6 }
+		{ type: KingOfTheHillGame, objectCount: 6 },
+		{ type: CrokinoleGame, objectCount: 10, playerCount: 10 }
 	];
 	for (var i = 0; i < games.length; i++)
 	{
 		var game = createGame(games[i].type, games[i].strategy);
 		assert(game.isReady);
-		assertEqual([game.players.length, game.objects.length], [6, games[i].objectCount], games[i].type.name);
+		assertEqual([game.players.length, game.objects.length], [games[i].playerCount || 6, games[i].objectCount], games[i].type.name);
 		assert(game.canvas.getContext("2d"));
 		game.redraw();
 	}
-	assertEqual(Object.values(CodeCollision.GameTypes).filter(function(info) { return info.hasLaunched; }).length, 8);
+	assertEqual(Object.values(CodeCollision.GameTypes).filter(function(info) { return info.hasLaunched; }).length, 9);
 });
 
 test("Browser canvas rendering draws game objects for each game type", function() {
-	var types = [SoccerGame, SoccerChessGame, SoccerSMLGame, CaptureTheFlagGame, FloorIsLavaGame, SumoGame, RollerDerbyGame, KingOfTheHillGame];
+	var types = [SoccerGame, SoccerChessGame, SoccerSMLGame, CaptureTheFlagGame, FloorIsLavaGame, SumoGame, RollerDerbyGame, KingOfTheHillGame, CrokinoleGame];
 	for (var i = 0; i < types.length; i++)
 	{
 		var game = createGame(types[i]);
