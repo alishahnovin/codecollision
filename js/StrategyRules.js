@@ -33,7 +33,7 @@
 		"SoccerChessPlayer", "CaptureTheFlagPlayer", "FloorIsLavaPlayer", "SumoPlayer",
 		"RollerDerbyPlayer", "SoccerTeam", "CaptureTheFlagTeam", "SoccerBall", "SoccerNet",
 		"RollerDerbyField", "CaptureTheFlagFlag", "KingOfTheHillGame", "KingOfTheHillPlayer",
-		"KingOfTheHillCrown", "CrokinoleGame", "CrokinolePlayer"
+		"KingOfTheHillCrown", "CrokinoleGame", "CrokinolePlayer", "GameInfo"
 	];
 
 	var BUILT_INS = ["Math", "Number", "String", "Array", "Object", "JSON", "Boolean", "Date"].concat(BASES);

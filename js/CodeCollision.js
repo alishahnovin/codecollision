@@ -110,7 +110,7 @@ class CodeCollision
 			CodeCollision.StrategyLoader.addEventListener('change', CodeCollision.LoadStrategies, false);
 			CodeCollision.Container.appendChild(CodeCollision.StrategyLoader);
 			
-			CodeCollision.PresentHeader();
+			CodeCollision.PresentSplash();
 			CodeCollision.Editor = new Editor();
 		}
 	}
@@ -257,61 +257,129 @@ class CodeCollision
 		return element;
 	}
 	
+	static CreateButton(text, className, onclick)
+	{
+		const button = CodeCollision.CreateElement('button', text, className);
+		button.type = 'button';
+		button.onclick = onclick;
+		return button;
+	}
+	
+	static CreateActions(...buttons)
+	{
+		const actions = document.createElement('div');
+		actions.className = 'wizardActions';
+		actions.append(...buttons);
+		return actions;
+	}
+	
+	//clears the container and returns the panel each launch step is drawn into
 	static PresentHeader()
 	{
 		CodeCollision.Container.textContent = '';
-		var img = document.createElement('img');
+		CodeCollision.Container.className = 'gameContainer';
+		
+		const screen = document.createElement('div');
+		screen.className = 'wizard';
+		CodeCollision.Container.appendChild(screen);
+		
+		const img = document.createElement('img');
 		img.src = "assets/smalllogo.png";
-		CodeCollision.Container.appendChild(img);
+		img.alt = "";
+		screen.appendChild(img);
+		return screen;
+	}
+	
+	static PresentSplash()
+	{
+		const screen = CodeCollision.PresentHeader();
+		screen.append(
+			CodeCollision.CreateElement('p', 'Code / Collision is a programming game. You write the strategy for a team of players, and the game handles movement, collisions and scoring.', 'lead'),
+			CodeCollision.CreateElement('p', 'Every turn, each of your players is told what is happening and answers with an angle and a power. Pick a game, write or load strategies, and watch them compete.', 'lead'),
+			CodeCollision.CreateActions(CodeCollision.CreateButton('Next: choose a game', 'nextBtn', function() { CodeCollision.PresentGameList(); }))
+		);
+	}
+	
+	static PresentGameList(selected)
+	{
+		const screen = CodeCollision.PresentHeader();
+		CodeCollision.HideLeaderBoard();
+		CodeCollision.ShowInGameOptions(false);
+		screen.appendChild(CodeCollision.CreateElement('h2', 'Choose a game'));
 		
-		var selectGame = document.createElement('select');
-		CodeCollision.Container.appendChild(selectGame);
-		
-		var defaultOption = document.createElement('option');
-		defaultOption.innerText = 'Select game';
-		defaultOption.game = false;
-		selectGame.appendChild(defaultOption);
-		
-		for(var game in CodeCollision.GameTypes)
+		const grid = document.createElement('div');
+		grid.className = 'gameGrid';
+		for(const label in CodeCollision.GameTypes)
 		{
-			var gameOption = document.createElement('option');
-			gameOption.innerText = game.toLowerCase();
-			gameOption.game = CodeCollision.GameTypes[game];
-			if (CodeCollision.GameType == gameOption.game)
-			{
-				gameOption.selected = true;
-			}			
-			selectGame.appendChild(gameOption);
+			const card = CodeCollision.CreateButton('', 'gameCard', function() { CodeCollision.PresentGameInfo(label); });
+			card.dataset.game = label;
+			if (label === selected) { card.setAttribute('aria-current', 'true'); }
+			card.append(
+				CodeCollision.CreateElement('strong', label),
+				CodeCollision.CreateElement('span', GameInfo[CodeCollision.GameTypes[label].path].summary)
+			);
+			grid.appendChild(card);
 		}
-		selectGame.onchange = function(e)
-		{
-			const selection = e.currentTarget;
-			if (!selection.options[selection.selectedIndex].game) { return; }
-			CodeCollision.GameType = selection.options[selection.selectedIndex].game;
-			if (CodeCollision.GameType.hasLaunched)
+		
+		//the link lives in the page's HTML, since scripts may not hold web addresses
+		const buildOwn = document.getElementById('build-your-own');
+		if (buildOwn) { grid.appendChild(buildOwn.content.cloneNode(true)); }
+		
+		screen.append(grid, CodeCollision.CreateActions(
+			CodeCollision.CreateButton('Back to welcome', 'backBtn', function() { CodeCollision.PresentSplash(); })
+		));
+	}
+	
+	//the game is only selected on Next
+	static PresentGameInfo(label)
+	{
+		const type = CodeCollision.GameTypes[label];
+		const info = GameInfo[type.path];
+		const screen = CodeCollision.PresentHeader();
+		
+		const rules = document.createElement('ul');
+		rules.className = 'gameRules';
+		info.rules.forEach(function(rule) { rules.appendChild(CodeCollision.CreateElement('li', rule)); });
+		
+		const next = CodeCollision.CreateButton('Next: choose your ' + label + ' strategy', 'nextBtn', function() {
+			//the game's scripts load once; don't allow a second click while they do
+			this.disabled = true;
+			CodeCollision.GameType = type;
+			if (type.hasLaunched)
 			{
-				CodeCollision.PresentGameOptions();				
+				CodeCollision.PresentGameOptions();
 			} else {
-				CodeCollision.Launch(CodeCollision.GameType.path);
+				CodeCollision.Launch(type.path);
 			}
-		};
+		});
+		
+		screen.append(
+			CodeCollision.CreateElement('h2', label, 'gameName'),
+			CodeCollision.CreateElement('p', info.description),
+			CodeCollision.CreateElement('h3', 'Objective'),
+			CodeCollision.CreateElement('p', info.objective),
+			CodeCollision.CreateElement('h3', 'Rules'),
+			rules,
+			CodeCollision.CreateActions(
+				CodeCollision.CreateButton('Back to all games', 'backBtn', function() { CodeCollision.PresentGameList(label); }),
+				next
+			)
+		);
 	}
 	
 	static PresentGameOptions()
 	{
 		CodeCollision.Game = null;
-		CodeCollision.Container.textContent = '';
-		
-		CodeCollision.Container.className = "gameContainer";
 		
 		document.title = ("code / collision: " + CodeCollision.GameType.label).toLowerCase();
-		CodeCollision.PresentHeader();
+		const screen = CodeCollision.PresentHeader();
+		screen.appendChild(CodeCollision.CreateElement('h2', CodeCollision.GameType.label));
 		
 		CodeCollision.ShowInGameOptions(false);
 		CodeCollision.StrategySelectors = [];
 		
 		var startBtn = document.createElement('button');
-		startBtn.innerText = "Start";
+		startBtn.innerText = "Start the " + CodeCollision.GameType.label + " match";
 		startBtn.className = "startBtn";
 		startBtn.onclick = function()
 		{
@@ -333,7 +401,7 @@ class CodeCollision
 		{
 			var menuSelection = document.createElement('div');
 			menuSelection.className = 'menuSelection';
-			CodeCollision.Container.appendChild(menuSelection);
+			screen.appendChild(menuSelection);
 			
 			let selectAllLabel = document.createElement("label");
 			selectAllLabel.className = "optionContainer";
@@ -412,22 +480,24 @@ class CodeCollision
 			}
 		}
 		
-		var editStrategiesBtn = document.createElement("button");
-		editStrategiesBtn.textContent = "Edit";
-		editStrategiesBtn.className = "editBtn";
-		editStrategiesBtn.onclick = function() { CodeCollision.ToggleEditMode(true); };
-		CodeCollision.Container.appendChild(editStrategiesBtn);
-		
-		var loadStrategiesBtn = document.createElement("button");
-		loadStrategiesBtn.textContent = "Load";
-		loadStrategiesBtn.className = "loadBtn";
-		loadStrategiesBtn.onclick = function() { CodeCollision.BrowseLocalFiles(); }
-		CodeCollision.Container.appendChild(loadStrategiesBtn);
-	
-		if (CodeCollision.StrategySelectors.length>0)
+		if (CodeCollision.StrategySelectors.length==0)
 		{
-			CodeCollision.Container.appendChild(startBtn);
+			screen.appendChild(CodeCollision.CreateElement('p', 'Create a strategy or load one to start.', 'lead'));
+			startBtn.disabled = true;
+		} else {
+			screen.insertBefore(CodeCollision.CreateElement('p', 'Choose which strategies compete.', 'lead'), menuSelection);
 		}
+		
+		screen.append(
+			CodeCollision.CreateActions(
+				CodeCollision.CreateButton('Create a new strategy', 'editBtn', function() { CodeCollision.ToggleEditMode(true); }),
+				CodeCollision.CreateButton('Load an existing strategy', 'loadBtn', function() { CodeCollision.BrowseLocalFiles(); })
+			),
+			CodeCollision.CreateActions(
+				CodeCollision.CreateButton('Back to ' + CodeCollision.GameType.label + ' rules', 'backBtn', function() { CodeCollision.PresentGameInfo(CodeCollision.GameType.label); }),
+				startBtn
+			)
+		);
 	}
 	
 	static BrowseLocalFiles()

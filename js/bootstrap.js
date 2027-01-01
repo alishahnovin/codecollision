@@ -35,6 +35,7 @@ function addScripts(srcs, onComplete)
 }
 require([
 'js/StrategyRules.js',
+'js/GameInfo.js',
 'js/CodeCollision.js',
 'js/CodeArea.js',
 'js/Editor.js',

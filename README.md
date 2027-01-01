@@ -98,12 +98,13 @@ Right now, the idea is anyone to host their own "events." That is:
 # How do I get started?
 1.  Grab the code / collision repo.
 2. Launch codecollision.html in the top level directory.
-3. Select one of the games from the drop-down list.
-4. Hit **Edit** to use the built-in editor to build your strategy.
-5. You can test your strategy in real-time by hitting **Run**.
-6. When you are happy with your strategy hit **Export** to save your strategy as a .JS file.
-7. You can then load your strategy and others on the game screen by clicking **Load**.
-8. Select which strategies you want to have compete and hit **Start**.
+3. Click **Next** on the welcome screen and pick a game.
+4. Read its description, objective and rules, then click **Next**.
+5. Hit **Create** to use the built-in editor to build your strategy.
+6. You can test your strategy in real-time by hitting **Run**.
+7. When you are happy with your strategy hit **Export** to save your strategy as a .JS file.
+8. You can then load your strategy and others on the strategy screen by clicking **Load**.
+9. Select which strategies you want to have compete and hit **Start**.
 
 # Running the tests
 Open `tests/index.html` directly in a browser. The standalone test page covers shared classes, current game types, and browser rendering without a build step, external packages, or network access.
@@ -123,6 +124,8 @@ The game runs entirely offline. The bundled Didact Gothic font has its own [lice
 [![code / collision demo](https://www.codecollision.dev/video.png)](https://www.youtube.com/watch?v=89jUgw39IP8)
 
 # Release Notes
+**Unreleased** - A step-by-step launch screen replaces the game drop-down, and every game now shows its description, objective and rules.
+
 **[2026-12-31]** - Added Crokinole: two teams of five shoot from the edge of a round board, past eight pegs, into the center hole. A piece that falls into the gutter is out, and the most pieces sunk wins. Angle 0 aims at the hole, 90 is left, -90 is right and 180 is away, and power 100 gets about half way there from the opening spot.
 
 **[2026-12-30]** - Added King of the Hill: touch the crown to become king, and bump the king to take it. A team's clock runs while one of its players is king, including between turns, and the longer total wins the 90 second match.

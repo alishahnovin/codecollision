@@ -7,15 +7,15 @@
 				try
 				{
 					var doc = frame.contentDocument;
-					var select = doc && doc.querySelector(".gameContainer select");
-					if (!select || loading) { return; }
-					var option = Array.from(select.options).find(function(item) { return item.textContent === "laser tag"; });
-					if (!option) { return; }
-					select.selectedIndex = option.index;
-					select.dispatchEvent(new frame.contentWindow.Event("change"));
-					if (!option.game.hasLaunched) { return; }
+					if (!doc || loading) { return; }
+					// Walk the launch wizard: splash, game tile, rules, strategies.
+					if (!doc.querySelector(".startBtn"))
+					{
+						var button = doc.querySelector('.gameCard[data-game="Laser Tag"]') || doc.querySelector(".nextBtn");
+						if (button) { button.click(); }
+						return;
+					}
 					loading = true;
-					var metadata = option.game;
 					function load(path)
 					{
 						return new Promise(function(done, fail) {
@@ -29,8 +29,14 @@
 					load("strategies/LaserTag/AimAtOpponents.js").then(function() {
 						return load("strategies/LaserTag/RandomLaserTag.js");
 					}).then(function() {
-						select = doc.querySelector(".gameContainer select");
-						select.dispatchEvent(new frame.contentWindow.Event("change"));
+						// Class names are not window properties, so hand the entry out through one.
+						var expose = doc.createElement("script");
+						expose.textContent = "var launchedGame = CodeCollision.GameType;";
+						doc.head.appendChild(expose);
+						var metadata = frame.contentWindow.launchedGame;
+						// Leaving and returning to the strategy step lists the new strategies.
+						doc.querySelector(".backBtn").click();
+						doc.querySelector(".nextBtn").click();
 						var types = Array.from(doc.querySelectorAll("input")).map(function(input) { return input.strategy; }).filter(Boolean);
 						var home = types.find(function(type) { return type.name === "AimAtOpponents"; });
 						var away = types.find(function(type) { return type.name === "RandomLaserTag"; });

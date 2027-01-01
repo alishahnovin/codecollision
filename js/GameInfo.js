@@ -1,0 +1,149 @@
+// What each game is and how it is won. Shown to players during launch and read by
+// AI agents, so keep it in step with the game code. Plain text only.
+var GameInfo = (function() {
+	"use strict";
+
+	var games = {
+		CaptureTheFlag: {
+			name: "Capture the Flag",
+			summary: "Steal their flag and carry it home.",
+			players: "-1, 0, 1",
+			description: "Two teams of three on a rectangular field, each with a flag at its own end and an end zone behind it.",
+			objective: "Bring the other team's flag back to your end zone. The first team to 3 points wins.",
+			rules: [
+				"Touching the other team's flag picks it up. Only one player holds it at a time.",
+				"Bumping into a teammate passes the flag to them.",
+				"Bumping into an opponent on their half captures you, and a carried flag returns to its spot. If both players are on the other team's half, both are captured.",
+				"A captured player sits out three turns, then returns at the center of their own half.",
+				"The match lasts 90 seconds. The higher score wins; equal scores draw."
+			]
+		},
+		Crokinole: {
+			name: "Crokinole",
+			summary: "Shoot your pieces into the center hole.",
+			players: "1, 2, 3, 4, 5",
+			description: "A round board with a hole in the middle, eight pegs around it and a gutter around the edge. Each team has five pieces, starting alternately around the edge.",
+			objective: "Sink more pieces in the center hole than the other team.",
+			rules: [
+				"All pieces shoot at the same time each turn.",
+				"Angle 0 aims at the hole, 90 is left, -90 is right and 180 is away from it.",
+				"Power 100 travels about half the distance from the starting edge to the hole.",
+				"A piece sinks only if it crosses the hole slowly enough; fast pieces skip over.",
+				"A piece that falls into the gutter is out. Sunk and fallen pieces leave the board.",
+				"The match ends when a team can no longer catch up, no pieces remain, or after 90 seconds. Equal counts draw."
+			]
+		},
+		FloorIsLava: {
+			name: "Floor is Lava",
+			summary: "Stay in the ring and out of the holes.",
+			players: "1, 2, 3",
+			description: "Two teams of three inside a ring where a new lava hole appears every turn.",
+			objective: "Be the last team with a player still standing.",
+			rules: [
+				"A player who leaves the ring is out.",
+				"A player who touches a hole is out.",
+				"Holes vary in size and never go away.",
+				"There is no time limit. If both teams are wiped out at once, away wins."
+			]
+		},
+		KingOfTheHill: {
+			name: "King of the Hill",
+			summary: "Grab the crown and keep it.",
+			players: "-1, 0, 1",
+			description: "Two teams of three on a walled rectangular field with a crown in the center.",
+			objective: "Keep the crown on your team for longer than the other team does.",
+			rules: [
+				"The first player to touch the crown becomes king and carries it.",
+				"Any new bump with the king takes the crown, even from a teammate.",
+				"A team's clock runs while one of its players is king, including between turns.",
+				"After 90 seconds the longer total wins; equal totals draw."
+			]
+		},
+		LaserTag: {
+			name: "Laser Tag",
+			summary: "Move through the maze and zap the other team.",
+			players: "1, 2, 3",
+			description: "Two teams of three in a walled maze that is randomly generated for each round.",
+			objective: "Eliminate the other team to win a round. The first team to win 2 rounds takes the match.",
+			rules: [
+				"Each turn, a player returns an angle and a power, and may also fire by returning blastLaser: true with a blastAngle.",
+				"Players bounce off walls. Shots are fired together, after all movement stops.",
+				"A beam stops at the first wall or player it touches, including a teammate. A player who is hit is out for the round.",
+				"After 120 seconds the team with more players left wins the round.",
+				"If both teams have the same number left, or are wiped out together, the round is replayed."
+			]
+		},
+		RollerDerby: {
+			name: "Roller Derby",
+			summary: "Race a lap and bounce rivals on the way.",
+			players: "1, 2, 3",
+			description: "Two teams of three on a rink-shaped track with walls on the inside and outside.",
+			objective: "Be the first to get one of your players around the track and across the line.",
+			rules: [
+				"Players cannot leave the track; they rebound off both walls.",
+				"Angles follow the track: 0 is forward, 90 is toward the inner wall, -90 is toward the outer wall and 180 is backwards.",
+				"Bumping other players is allowed and slows them down.",
+				"Skating backwards over the line does not count as a lap.",
+				"If nobody finishes within 180 seconds, the match is a draw."
+			]
+		},
+		Soccer: {
+			name: "Soccer",
+			summary: "Knock the ball into their net.",
+			players: "-1, 0, 1",
+			description: "Two teams of three on a walled field with a ball and a goal at each end.",
+			objective: "Push the ball into the other team's net. The first team to 3 goals wins.",
+			rules: [
+				"There is no kick: players move the ball by running into it.",
+				"Players and the ball rebound off the walls.",
+				"Positions reset after each goal.",
+				"The match lasts 90 seconds. The higher score wins; equal scores draw."
+			]
+		},
+		SoccerChess: {
+			name: "Soccer Chess",
+			summary: "Soccer, one team turn at a time.",
+			players: "-1, 0, 1",
+			description: "Soccer where the teams take turns moving, like a board game. The home team goes first.",
+			objective: "Push the ball into the other team's net. The first team to 3 goals wins.",
+			rules: [
+				"Only one team moves on each turn; your strategy is not called on the other team's turn.",
+				"There is no kick: players move the ball by running into it.",
+				"Positions reset after each goal.",
+				"The match lasts 180 seconds. The higher score wins; equal scores draw."
+			]
+		},
+		SoccerSML: {
+			name: "Soccer SML",
+			summary: "Soccer with small, medium or large players.",
+			players: "-1, 0, 1",
+			description: "Soccer where your strategy chooses a size for each player.",
+			objective: "Push the ball into the other team's net. The first team to 3 goals wins.",
+			rules: [
+				"Each player is small, medium or large, chosen by calling initSize(SMALL), initSize(MEDIUM) or initSize(LARGE).",
+				"Larger players hit harder but move more slowly; smaller players are quicker.",
+				"There is no kick: players move the ball by running into it.",
+				"Positions reset after each goal.",
+				"The match lasts 90 seconds. The higher score wins; equal scores draw."
+			]
+		},
+		Sumo: {
+			name: "Sumo",
+			summary: "Shove rivals out of the ring.",
+			players: "1, 2, 3",
+			description: "Two teams of three inside a ring with no walls.",
+			objective: "Push every player on the other team out of the ring.",
+			rules: [
+				"A player whose center leaves the ring is out.",
+				"Players are moved only by their own strategy and by collisions.",
+				"There is no time limit. If both teams are wiped out at once, away wins."
+			]
+		}
+	};
+
+	Object.keys(games).forEach(function(key) {
+		Object.freeze(games[key].rules);
+		Object.freeze(games[key]);
+	});
+	return Object.freeze(games);
+})();
