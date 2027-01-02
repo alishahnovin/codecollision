@@ -68,6 +68,13 @@ for a random real-time baseline.
 Movement arrows in Soccer and Volleyball stay at the start of each movement
 for about 300 ms while play continues.
 
+# Sumo
+
+**Sumo** is real-time: players decide independently as they slow down, with
+fixed-origin movement arrows visible for 300 ms. **Sumo PbP** retains the
+original shared turns. Both use `SumoStrategy` and elimination-only scoring.
+Load `strategies/SumoRealTime/RandomSumoRealTime.js` for a random baseline.
+
 # Roller Derby
 
 **Roller Derby** is real-time: skaters decide independently as they slow down,

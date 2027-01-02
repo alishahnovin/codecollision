@@ -71,8 +71,8 @@ test("The classic launcher walks from splash to games, rules and strategies", as
 		var text = function(selector) { return container.querySelector(selector).textContent; };
 		card("Sumo").click();
 		assertEqual(heading(), "Sumo");
-		assertEqual(container.querySelectorAll(".gameRules li").length, GameInfo.Sumo.rules.length);
-		assert(container.textContent.indexOf(GameInfo.Sumo.objective) !== -1);
+		assertEqual(container.querySelectorAll(".gameRules li").length, GameInfo.SumoRealTime.rules.length);
+		assert(container.textContent.indexOf(GameInfo.SumoRealTime.objective) !== -1);
 		assertEqual(text(".backBtn"), "Back to all games");
 		assertEqual(text(".nextBtn"), "Next: choose your Sumo strategy");
 		assertEqual(CodeCollision.GameType, false, "Reading the rules does not select the game");

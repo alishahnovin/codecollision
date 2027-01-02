@@ -47,6 +47,7 @@ test("All registered game types construct and render in a local browser", functi
 		{ type: CaptureTheFlagGame, objectCount: 6 },
 		{ type: FloorIsLavaGame, objectCount: 6 },
 		{ type: SumoGame, objectCount: 6 },
+		{ type: SumoRealTimeGame, objectCount: 6 },
 		{ type: RollerDerbyGame, objectCount: 6 },
 		{ type: RollerDerbyRealTimeGame, objectCount: 6 },
 		{ type: KingOfTheHillGame, objectCount: 6 },
@@ -63,7 +64,7 @@ test("All registered game types construct and render in a local browser", functi
 		assert(game.canvas.getContext("2d"));
 		game.redraw();
 	}
-	assertEqual(Object.values(CodeCollision.GameTypes).filter(function(info) { return info.hasLaunched; }).length, 14);
+	assertEqual(Object.values(CodeCollision.GameTypes).filter(function(info) { return info.hasLaunched; }).length, 15);
 });
 
 test("Browser canvas rendering draws game objects for each game type", function() {

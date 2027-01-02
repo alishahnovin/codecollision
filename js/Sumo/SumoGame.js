@@ -1,6 +1,6 @@
 class SumoGame extends Game
 {
-	static game = CodeCollision.RegisterGameLoaded({ label: 'Sumo', gameType: this, baseStrategy: SumoStrategy, playerType: SumoPlayer }); //REQUIRED
+	static game = CodeCollision.RegisterGameLoaded({ label: 'Sumo PbP', gameType: this, baseStrategy: SumoStrategy, playerType: SumoPlayer }); //REQUIRED
 	
 	maxScore = 3;
 	isReady = false;

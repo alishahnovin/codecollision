@@ -15,7 +15,8 @@
 		"Soccer": "f5344a74 137570b7",
 		"Soccer Chess": "302103f0 8d1581bf",
 		"Soccer SML": "ef9e34a4 f8d1d4f0",
-		"Sumo": "658c2a63 18f4b24b",
+		"Sumo PbP": "658c2a63 18f4b24b",
+		"Sumo": "a7342db2 8235ab3c",
 		"Volleyball": "6350f277 6758b0f5"
 	};
 

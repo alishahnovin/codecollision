@@ -29,7 +29,7 @@
 		"performance", "with", "debugger", "export",
 		"Game", "Timer", "Player", "Team", "Field", "GameObject", "Editor", "StrategyRules",
 		"SoccerGame", "SoccerRealTimeGame", "SoccerSMLGame", "SoccerChessGame", "CaptureTheFlagGame",
-		"FloorIsLavaGame", "SumoGame", "RollerDerbyGame", "RollerDerbyRealTimeGame", "SoccerPlayer", "SoccerSMLPlayer",
+		"FloorIsLavaGame", "SumoGame", "SumoRealTimeGame", "RollerDerbyGame", "RollerDerbyRealTimeGame", "SoccerPlayer", "SoccerSMLPlayer",
 		"SoccerChessPlayer", "CaptureTheFlagPlayer", "FloorIsLavaPlayer", "SumoPlayer",
 		"RollerDerbyPlayer", "SoccerTeam", "CaptureTheFlagTeam", "SoccerBall", "SoccerNet",
 		"RollerDerbyField", "CaptureTheFlagFlag", "KingOfTheHillGame", "KingOfTheHillPlayer",

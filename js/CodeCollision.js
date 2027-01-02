@@ -33,7 +33,8 @@ class CodeCollision
 		'Soccer PbP':'Soccer',
 		'Soccer Chess':'SoccerChess',
 		'Soccer SML':'SoccerSML',
-		'Sumo':'Sumo',
+		'Sumo':'SumoRealTime',
+		'Sumo PbP':'Sumo',
 		'Volleyball':'Volleyball',
 	};
 	static GameType = false;

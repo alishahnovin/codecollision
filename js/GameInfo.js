@@ -173,12 +173,26 @@ var GameInfo = (function() {
 			]
 		},
 		Sumo: {
-			name: "Sumo",
+			name: "Sumo PbP",
 			summary: "Shove rivals out of the ring.",
 			players: "1, 2, 3",
 			description: "Two teams of three inside a ring with no walls.",
 			objective: "Push every player on the other team out of the ring.",
 			rules: [
+				"All players choose a move together, then wait for movement to stop before the next turn.",
+				"A player whose center leaves the ring is out.",
+				"Players are moved only by their own strategy and by collisions.",
+				"There is no time limit. If both teams are wiped out at once, away wins."
+			]
+		},
+		SumoRealTime: {
+			name: "Sumo",
+			summary: "Shove rivals out of the ring in real time.",
+			players: "1, 2, 3",
+			description: "Two teams of three inside a ring with no walls.",
+			objective: "Push every player on the other team out of the ring.",
+			rules: [
+				"Players choose movements independently as they slow down, without waiting for others. Arrows show their starting directions for 300 ms.",
 				"A player whose center leaves the ring is out.",
 				"Players are moved only by their own strategy and by collisions.",
 				"There is no time limit. If both teams are wiped out at once, away wins."
