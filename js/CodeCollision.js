@@ -38,6 +38,7 @@ class CodeCollision
 		'Volleyball':'Volleyball',
 	};
 	static GameType = false;
+	static SelectedGameCategories = new Set();
 	
 	static Initialize({ isDemo, containerId })
 	{
@@ -314,6 +315,7 @@ class CodeCollision
 		
 		const grid = document.createElement('div');
 		grid.className = 'gameGrid';
+		const cards = [];
 		for(const label in CodeCollision.GameTypes)
 		{
 			const card = CodeCollision.CreateButton('', 'gameCard', function() { CodeCollision.PresentGameInfo(label); });
@@ -324,7 +326,9 @@ class CodeCollision
 				CodeCollision.CreateElement('span', GameInfo[CodeCollision.GameTypes[label].path].summary)
 			);
 			grid.appendChild(card);
+			cards.push({ element: card, tags: GameInfo[CodeCollision.GameTypes[label].path].tags });
 		}
+		screen.appendChild(GameFilters.create(document, cards, CodeCollision.SelectedGameCategories));
 		
 		//the link lives in the page's HTML, since scripts may not hold web addresses
 		const buildOwn = document.getElementById('build-your-own');

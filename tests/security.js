@@ -52,6 +52,7 @@
 			returning("CodeCollision.Game.homeTeam.score = 3;"),
 			returning("const engine = CodeCollision;"),
 			returning("Game.score = 3;"),
+			returning("GameFilters.create();"),
 			returning("Math.random = () => 0;"),
 			returning("Math.PI++;"),
 			returning("delete Math.abs;"),

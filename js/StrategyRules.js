@@ -33,7 +33,7 @@
 		"SoccerChessPlayer", "CaptureTheFlagPlayer", "FloorIsLavaPlayer", "SumoPlayer",
 		"RollerDerbyPlayer", "SoccerTeam", "CaptureTheFlagTeam", "SoccerBall", "SoccerNet",
 		"RollerDerbyField", "CaptureTheFlagFlag", "KingOfTheHillGame", "KingOfTheHillPlayer",
-		"KingOfTheHillCrown", "CrokinoleGame", "CrokinolePlayer", "GameInfo",
+		"KingOfTheHillCrown", "CrokinoleGame", "CrokinolePlayer", "GameInfo", "GameFilters",
 		"VolleyballGame", "VolleyballPlayer", "LaserTagRealTimeGame"
 	];
 

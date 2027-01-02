@@ -165,6 +165,8 @@ Right now, the idea is anyone to host their own "events." That is:
 1.  Grab the code / collision repo.
 2. Launch codecollision.html in the top level directory.
 3. Click **Next** on the welcome screen and pick a game.
+   Use the category tags to filter the tiles. Choose one category at a time;
+   **All games** clears the filter.
 4. Read its description, objective and rules, then click **Next**.
 5. Hit **Create** to use the built-in editor to build your strategy.
 6. You can test your strategy in real-time by hitting **Run**.

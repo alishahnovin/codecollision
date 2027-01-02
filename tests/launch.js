@@ -37,13 +37,45 @@ test("Every game explains itself and lists its real player IDs", function() {
 	});
 });
 
+test("Game categories select one filter at a time and reset to all games", function() {
+	var cards = Object.keys(GameInfo).map(function(key) {
+		var element = document.createElement("button");
+		element.dataset.game = key;
+		return { element: element, tags: GameInfo[key].tags };
+	});
+	var filters = GameFilters.create(document, cards, new Set());
+	var button = function(tag) { return filters.querySelector('button[data-tag="' + tag + '"]'); };
+	var visible = function() { return cards.filter(function(card) { return !card.element.hidden; }).map(function(card) { return card.element.dataset.game; }).sort(); };
+	assertEqual(visible().length, Object.keys(GameInfo).length);
+	button("Play by Play").click();
+	assertEqual(visible(), ["LaserTag", "RollerDerby", "Soccer", "Sumo"]);
+	button("Sports").click();
+	assertEqual(visible(), ["RollerDerby", "RollerDerbyRealTime", "Soccer", "SoccerChess", "SoccerRealTime", "SoccerSML", "Sumo", "SumoRealTime", "Volleyball"]);
+	assertEqual(button("Play by Play").getAttribute("aria-pressed"), "false");
+	assertEqual(button("Sports").getAttribute("aria-pressed"), "true");
+	button("Ball Games").click();
+	assertEqual(visible(), ["Soccer", "SoccerChess", "SoccerRealTime", "SoccerSML", "Volleyball"]);
+	button("Real-Time").click();
+	assertEqual(visible(), ["LaserTagRealTime", "RollerDerbyRealTime", "SoccerRealTime", "SumoRealTime", "Volleyball"]);
+	button("").click();
+	assertEqual(visible().length, Object.keys(GameInfo).length);
+	assertEqual(button("").getAttribute("aria-pressed"), "true");
+	button("Elimination").click();
+	assertEqual(visible(), ["FloorIsLava", "LaserTag", "LaserTagRealTime", "Sumo", "SumoRealTime"]);
+	button("").click();
+	button("Capture & Control").click();
+	assertEqual(visible(), ["CaptureTheFlag", "KingOfTheHill"]);
+	button("Capture & Control").click();
+	assertEqual(visible().length, Object.keys(GameInfo).length);
+});
+
 test("The classic launcher walks from splash to games, rules and strategies", async function() {
 	await Promise.all(pendingTests.slice());
 	var saved = {
 		Container: CodeCollision.Container, LeaderBoard: CodeCollision.LeaderBoard,
 		InGameOptions: CodeCollision.InGameOptions, Strategies: CodeCollision.Strategies,
 		GameType: CodeCollision.GameType, Game: CodeCollision.Game,
-		Launch: CodeCollision.Launch, title: document.title
+		Launch: CodeCollision.Launch, SelectedGameCategories: CodeCollision.SelectedGameCategories, title: document.title
 	};
 	try
 	{
@@ -51,6 +83,7 @@ test("The classic launcher walks from splash to games, rules and strategies", as
 		CodeCollision.LeaderBoard = document.createElement("div");
 		CodeCollision.InGameOptions = document.createElement("div");
 		CodeCollision.Strategies = [];
+		CodeCollision.SelectedGameCategories = new Set();
 		CodeCollision.GameType = false;
 		var container = CodeCollision.Container;
 		var press = function(selector) { container.querySelector(selector).click(); };
@@ -69,6 +102,8 @@ test("The classic launcher walks from splash to games, rules and strategies", as
 		assert(container.querySelector(".gameGrid").lastElementChild.matches("a.buildCard"), "The build tile follows the games");
 		var card = function(name) { return container.querySelector('.gameCard[data-game="' + name + '"]'); };
 		var text = function(selector) { return container.querySelector(selector).textContent; };
+		container.querySelector('.gameFilter[data-tag="Sports"]').click();
+		assert(card("Laser Tag").hidden && !card("Sumo").hidden);
 		card("Sumo").click();
 		assertEqual(heading(), "Sumo");
 		assertEqual(container.querySelectorAll(".gameRules li").length, GameInfo.SumoRealTime.rules.length);
@@ -86,6 +121,8 @@ test("The classic launcher walks from splash to games, rules and strategies", as
 		assert(container.querySelector(".gameRules"));
 		press(".backBtn");
 		assertEqual(card("Sumo").getAttribute("aria-current"), "true", "The choice is remembered");
+		assertEqual(container.querySelector('.gameFilter[data-tag="Sports"]').getAttribute("aria-pressed"), "true");
+		assert(card("Laser Tag").hidden, "Filtering persists when returning to the list");
 		press(".backBtn");
 		assert(container.textContent.indexOf("programming game") !== -1);
 
@@ -103,7 +140,8 @@ test("The classic launcher walks from splash to games, rules and strategies", as
 		delete CodeCollision.GameTypes["Unloaded"];
 		Object.assign(CodeCollision, {
 			Container: saved.Container, LeaderBoard: saved.LeaderBoard, InGameOptions: saved.InGameOptions,
-			Strategies: saved.Strategies, GameType: saved.GameType, Game: saved.Game, Launch: saved.Launch
+			Strategies: saved.Strategies, GameType: saved.GameType, Game: saved.Game, Launch: saved.Launch,
+			SelectedGameCategories: saved.SelectedGameCategories
 		});
 		document.title = saved.title;
 	}

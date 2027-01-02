@@ -144,6 +144,7 @@ button
 	overflow-y:auto;
 	margin:0 auto;
 }
+.wizard:has(.gameGrid) { width:calc(100vw - 40px); }
 .wizard > img { margin:0 auto 18px; max-width:100%; }
 .wizard h2 { font-size:2em; font-weight:normal; margin:10px 0; }
 .wizard h3 { font-size:1.2em; font-weight:normal; color:#247BA0; margin:14px 0 4px; }
@@ -153,9 +154,16 @@ button
 .wizard button { font-size:1.3em; padding:0.6em 1em; min-width:180px; }
 .wizardActions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:14px; }
 .wizardActions .editBtn, .wizardActions .loadBtn { margin:0; }
-.wizard .backBtn { border-color:#50514F; color:#50514F; }
+.wizard .backBtn { border-color:#909090; color:#909090; }
 .wizard button:disabled { border-color:#D5D5D5; color:#A8A8A8; background-color:#EFEFEF; cursor:not-allowed; }
-.gameGrid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+.gameGrid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; }
+.gameGrid [hidden] { display:none !important; }
+.gameFilters { margin:0 auto 14px; }
+.wizard .gameFiltersHint, .wizard .gameFilterStatus { margin:6px 0; color:#666; font-size:0.9em; }
+.gameFilterButtons { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+.wizard .gameFilter { min-width:0; min-height:34px; padding:4px 11px; border-color:#C9CECD; border-radius:999px; color:#50514F; font-size:0.875em; }
+.wizard .gameFilter:hover, .wizard .gameFilter:focus-visible { border-color:#247BA0; color:#247BA0; }
+.wizard .gameFilter[aria-pressed="true"] { border-color:#247BA0; background:#EAF4F8; color:#175F7B; }
 @media (max-width:600px)
 {
 	.gameGrid { grid-template-columns:repeat(2, 1fr); }
@@ -168,7 +176,6 @@ button
 .buildCard { display:flex; flex-direction:column; justify-content:center; gap:4px; padding:10px 8px; border:2px dashed #E4B900; border-radius:10px; background-color:#FFF8DC; color:#50514F; font-size:1.1em; text-decoration:none; }
 .buildCard:hover, .buildCard:focus-visible { background-color:#FFEFB0; }
 .buildCard strong { font-weight:normal; font-size:1.1em; }
-.buildCard span { font-size:0.75em; }
 .gameRules { text-align:left; line-height:1.5; width:fit-content; max-width:min(520px, 100%); margin:4px auto; padding-left:22px; box-sizing:border-box; }
 .ingameOptions
 {

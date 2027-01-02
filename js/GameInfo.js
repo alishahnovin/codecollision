@@ -6,6 +6,7 @@ var GameInfo = (function() {
 	var games = {
 		CaptureTheFlag: {
 			name: "Capture the Flag",
+			tags: ["Capture & Control"],
 			summary: "Steal their flag and carry it home.",
 			players: "-1, 0, 1",
 			description: "Two teams of three on a rectangular field, each with a flag at its own end and an end zone behind it.",
@@ -20,6 +21,7 @@ var GameInfo = (function() {
 		},
 		Crokinole: {
 			name: "Crokinole",
+			tags: [],
 			summary: "Shoot your pieces into the center hole.",
 			players: "1, 2, 3, 4, 5",
 			description: "A round board with a hole in the middle, eight pegs around it and a gutter around the edge. Each team has five pieces, starting alternately around the edge.",
@@ -35,6 +37,7 @@ var GameInfo = (function() {
 		},
 		FloorIsLava: {
 			name: "Floor is Lava",
+			tags: ["Elimination"],
 			summary: "Stay in the ring and out of the holes.",
 			players: "1, 2, 3",
 			description: "Two teams of three inside a ring where a new lava hole appears every turn.",
@@ -48,6 +51,7 @@ var GameInfo = (function() {
 		},
 		KingOfTheHill: {
 			name: "King of the Hill",
+			tags: ["Capture & Control"],
 			summary: "Grab the crown and keep it.",
 			players: "-1, 0, 1",
 			description: "Two teams of three on a walled rectangular field with a crown in the center.",
@@ -61,6 +65,7 @@ var GameInfo = (function() {
 		},
 		LaserTag: {
 			name: "Laser Tag PbP",
+			tags: ["Play by Play", "Elimination"],
 			summary: "Move through the maze and zap the other team.",
 			players: "1, 2, 3",
 			description: "Two teams of three in a walled maze that is randomly generated for each round.",
@@ -75,6 +80,7 @@ var GameInfo = (function() {
 		},
 		LaserTagRealTime: {
 			name: "Laser Tag",
+			tags: ["Real-Time", "Elimination"],
 			summary: "Move and fire independently in a real-time maze.",
 			players: "1, 2, 3",
 			description: "Two teams of three in a walled maze that is randomly generated for each round.",
@@ -89,6 +95,7 @@ var GameInfo = (function() {
 		},
 		RollerDerby: {
 			name: "Roller Derby PbP",
+			tags: ["Play by Play", "Sports"],
 			summary: "Race a lap and bounce rivals on the way.",
 			players: "1, 2, 3",
 			description: "Two teams of three on a rink-shaped track with walls on the inside and outside.",
@@ -104,6 +111,7 @@ var GameInfo = (function() {
 		},
 		RollerDerbyRealTime: {
 			name: "Roller Derby",
+			tags: ["Sports", "Real-Time"],
 			summary: "Race a lap with independent, continuous movement.",
 			players: "1, 2, 3",
 			description: "Two teams of three on a rink-shaped track with walls on the inside and outside.",
@@ -119,6 +127,7 @@ var GameInfo = (function() {
 		},
 		Soccer: {
 			name: "Soccer PbP",
+			tags: ["Play by Play", "Sports", "Ball Games"],
 			summary: "Knock the ball into their net.",
 			players: "-1, 0, 1",
 			description: "Two teams of three on a walled field with a ball and a goal at each end.",
@@ -133,6 +142,7 @@ var GameInfo = (function() {
 		},
 		SoccerRealTime: {
 			name: "Soccer",
+			tags: ["Sports", "Ball Games", "Real-Time"],
 			summary: "Soccer without waiting for turns.",
 			players: "-1, 0, 1",
 			description: "Two teams of three on a walled field with a ball and a goal at each end.",
@@ -147,6 +157,7 @@ var GameInfo = (function() {
 		},
 		SoccerChess: {
 			name: "Soccer Chess",
+			tags: ["Sports", "Ball Games"],
 			summary: "Soccer, one team turn at a time.",
 			players: "-1, 0, 1",
 			description: "Soccer where the teams take turns moving, like a board game. The home team goes first.",
@@ -160,6 +171,7 @@ var GameInfo = (function() {
 		},
 		SoccerSML: {
 			name: "Soccer SML",
+			tags: ["Sports", "Ball Games"],
 			summary: "Soccer with small, medium or large players.",
 			players: "-1, 0, 1",
 			description: "Soccer where your strategy chooses a size for each player.",
@@ -174,6 +186,7 @@ var GameInfo = (function() {
 		},
 		Sumo: {
 			name: "Sumo PbP",
+			tags: ["Play by Play", "Sports", "Elimination"],
 			summary: "Shove rivals out of the ring.",
 			players: "1, 2, 3",
 			description: "Two teams of three inside a ring with no walls.",
@@ -187,6 +200,7 @@ var GameInfo = (function() {
 		},
 		SumoRealTime: {
 			name: "Sumo",
+			tags: ["Sports", "Real-Time", "Elimination"],
 			summary: "Shove rivals out of the ring in real time.",
 			players: "1, 2, 3",
 			description: "Two teams of three inside a ring with no walls.",
@@ -200,6 +214,7 @@ var GameInfo = (function() {
 		},
 		Volleyball: {
 			name: "Volleyball",
+			tags: ["Sports", "Ball Games", "Real-Time"],
 			summary: "Jump and knock the ball over the net.",
 			players: "1, 2, 3",
 			description: "Two teams of three on a walled court with gravity and a net in the middle that reaches three quarters of the way up.",
@@ -216,8 +231,72 @@ var GameInfo = (function() {
 	};
 
 	Object.keys(games).forEach(function(key) {
+		Object.freeze(games[key].tags);
 		Object.freeze(games[key].rules);
 		Object.freeze(games[key]);
 	});
 	return Object.freeze(games);
+})();
+
+var GameFilters = (function() {
+	"use strict";
+
+	var categories = ["Play by Play", "Sports", "Ball Games", "Real-Time", "Elimination", "Capture & Control"];
+
+	function create(doc, cards, selected)
+	{
+		var container = doc.createElement("div");
+		container.className = "gameFilters";
+		var hint = doc.createElement("p");
+		hint.className = "gameFiltersHint";
+		hint.textContent = "Filter games by category";
+		var buttons = doc.createElement("div");
+		buttons.className = "gameFilterButtons";
+		buttons.setAttribute("role", "group");
+		buttons.setAttribute("aria-label", "Game categories");
+		var status = doc.createElement("p");
+		status.className = "gameFilterStatus";
+		status.setAttribute("role", "status");
+		status.setAttribute("aria-live", "polite");
+
+		function update()
+		{
+			var visible = 0;
+			var activeTag = selected.values().next().value;
+			cards.forEach(function(card) {
+				card.element.hidden = !!activeTag && !card.tags.includes(activeTag);
+				if (!card.element.hidden) { visible++; }
+			});
+			buttons.querySelectorAll("button").forEach(function(button) {
+				var tag = button.dataset.tag;
+				button.setAttribute("aria-pressed", String(tag ? selected.has(tag) : selected.size === 0));
+			});
+			status.textContent = visible ? "Showing " + visible + " of " + cards.length + " games." :
+				"No games match this filter. Select All games to clear it.";
+		}
+
+		function addButton(label, tag)
+		{
+			var button = doc.createElement("button");
+			button.type = "button";
+			button.className = "gameFilter";
+			button.textContent = label;
+			button.dataset.tag = tag;
+			button.addEventListener("click", function() {
+				var wasSelected = selected.has(tag);
+				selected.clear();
+				if (tag && !wasSelected) { selected.add(tag); }
+				update();
+			});
+			buttons.appendChild(button);
+		}
+
+		addButton("All games", "");
+		categories.forEach(function(tag) { addButton(tag, tag); });
+		container.append(hint, buttons, status);
+		update();
+		return container;
+	}
+
+	return Object.freeze({ create: create });
 })();
