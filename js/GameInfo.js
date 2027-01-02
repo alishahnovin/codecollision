@@ -138,6 +138,20 @@ var GameInfo = (function() {
 				"Players are moved only by their own strategy and by collisions.",
 				"There is no time limit. If both teams are wiped out at once, away wins."
 			]
+		},
+		Volleyball: {
+			name: "Volleyball",
+			summary: "Jump and knock the ball over the net.",
+			players: "1, 2, 3",
+			description: "Two teams of three on a walled court with gravity and a net in the middle that reaches three quarters of the way up.",
+			objective: "Land the ball on the other team's floor. Win 2 rounds to take the match.",
+			rules: [
+				"Angle 0 is toward the net, 90 is straight up and 180 is toward your back wall. Nobody can aim downward.",
+				"Play is real time. A player on the floor is asked for an angle and power and jumps right away; in the air it cannot steer. A very flat jump slides along the floor.",
+				"A ball that touches a player flies off at that player's angle, faster with more power.",
+				"The ball bounces off the walls, ceiling and net. A point goes to the other team when it hits your floor.",
+				"Away serves five balls, then home serves five. The team with more points wins the round; at 5-5, away serves one deciding ball."
+			]
 		}
 	};
 

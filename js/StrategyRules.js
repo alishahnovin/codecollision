@@ -5,7 +5,7 @@
 	var BASES = [
 		"SoccerStrategy", "SoccerSMLStrategy", "CaptureTheFlagStrategy",
 		"FloorIsLavaStrategy", "SumoStrategy", "RollerDerbyStrategy", "KingOfTheHillStrategy",
-		"CrokinoleStrategy", "LaserTagStrategy"
+		"CrokinoleStrategy", "LaserTagStrategy", "VolleyballStrategy"
 	];
 
 	// Never allowed anywhere, including as property names.
@@ -33,7 +33,8 @@
 		"SoccerChessPlayer", "CaptureTheFlagPlayer", "FloorIsLavaPlayer", "SumoPlayer",
 		"RollerDerbyPlayer", "SoccerTeam", "CaptureTheFlagTeam", "SoccerBall", "SoccerNet",
 		"RollerDerbyField", "CaptureTheFlagFlag", "KingOfTheHillGame", "KingOfTheHillPlayer",
-		"KingOfTheHillCrown", "CrokinoleGame", "CrokinolePlayer", "GameInfo"
+		"KingOfTheHillCrown", "CrokinoleGame", "CrokinolePlayer", "GameInfo",
+		"VolleyballGame", "VolleyballPlayer"
 	];
 
 	var BUILT_INS = ["Math", "Number", "String", "Array", "Object", "JSON", "Boolean", "Date"].concat(BASES);

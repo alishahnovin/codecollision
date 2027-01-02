@@ -88,6 +88,34 @@ The aiming example selects the nearest clear opponent, holds still and fires.
 Without a clear shot it repositions randomly. It does not predict moving
 opponents or provide full maze navigation.
 
+# Volleyball
+
+Select **Volleyball** in `codecollision.html`, then load
+`strategies/Volleyball/justBumpItOver.js` and
+`strategies/Volleyball/RandomVolleyball.js` to try the example against the
+baseline.
+
+Two teams of three play on a walled court with gravity and a net that reaches
+three quarters of the way up. Land the ball on the other team's floor. Away
+serves five balls, then home serves five; the higher score takes the round, and
+at 5-5 away serves one deciding ball. The first team to two rounds wins.
+
+Play is real time. Extend `VolleyballStrategy` and register with
+`CodeCollision.Register(this)`. `execute` is called every tick (about 10 ms)
+while a player is on the floor, and the jump starts at once. Airborne players
+cannot steer. Return `{ angle, power }`: angle 0 is toward the net, 90 straight
+up and 180 toward your back wall, and nobody can aim downward. Return power 0 to
+wait. A ball that touches a player leaves at that player's angle, faster with
+more power.
+
+Each call receives `id` (`"1"` to `"3"`), `position`, `field`, `ball`,
+`teamMates`, `otherTeam`, `ownScore`, `otherScore`, `ownRounds`, `otherRounds`
+and `isServing`. `position` is `{ x, y }`: x from your own back wall and y up
+from the floor. `field` is `{ width, height, netX, netHeight, gravity,
+playerRadius, ballRadius, maxJumpSpeed }`. `ball` is `{ angle, distance, x, y,
+vx, vy }`, with vx positive toward the opponent and vy positive upward. Player
+entries are `{ id, angle, distance, x, y }`.
+
 # How do I compete?
 Right now, the idea is anyone to host their own "events." That is:
 1. Get a bunch of coders together,

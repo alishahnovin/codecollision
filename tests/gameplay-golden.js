@@ -12,7 +12,8 @@
 		"Soccer": "7e442e4 5930893e",
 		"Soccer Chess": "302103f0 8d1581bf",
 		"Soccer SML": "ef9e34a4 f8d1d4f0",
-		"Sumo": "658c2a63 18f4b24b"
+		"Sumo": "658c2a63 18f4b24b",
+		"Volleyball": "6350f277 6758b0f5"
 	};
 
 	function seededRandom(seed)

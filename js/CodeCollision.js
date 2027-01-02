@@ -31,6 +31,7 @@ class CodeCollision
 		'Soccer Chess':'SoccerChess',
 		'Soccer SML':'SoccerSML',
 		'Sumo':'Sumo',
+		'Volleyball':'Volleyball',
 	};
 	static GameType = false;
 	
