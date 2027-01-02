@@ -1,6 +1,6 @@
 class LaserTagGame extends Game
 {
-	static game = CodeCollision.RegisterGameLoaded({ label: 'Laser Tag', gameType: this, baseStrategy: LaserTagStrategy, playerType: LaserTagPlayer });
+	static game = CodeCollision.RegisterGameLoaded({ label: 'Laser Tag PbP', gameType: this, baseStrategy: LaserTagStrategy, playerType: LaserTagPlayer });
 	timeout = 120;
 	maxScore = 2;
 	drag = 1.06;
@@ -140,11 +140,11 @@ class LaserTagGame extends Game
 		return far >= near ? near : Infinity;
 	}
 
-	traceShots()
+	traceShots(shooters = this.players)
 	{
 		let victims = new Set();
 		this.beams = [];
-		this.players.forEach(shooter => {
+		shooters.forEach(shooter => {
 			if (shooter.shot === null) { return; }
 			let dx = Math.cos(shooter.shot), dy = Math.sin(shooter.shot);
 			let field = this.field;

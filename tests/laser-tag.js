@@ -1,5 +1,5 @@
 (function() {
-	test("Classic launcher loads Laser Tag and runs its bundled strategies", function() {
+	test("Classic launcher loads Laser Tag PbP and runs its bundled strategies", function() {
 		return new Promise(function(resolve, reject) {
 			var frame = document.createElement("iframe"), game, loading = false;
 			frame.hidden = true;
@@ -11,7 +11,7 @@
 					// Walk the launch wizard: splash, game tile, rules, strategies.
 					if (!doc.querySelector(".startBtn"))
 					{
-						var button = doc.querySelector('.gameCard[data-game="Laser Tag"]') || doc.querySelector(".nextBtn");
+						var button = doc.querySelector('.gameCard[data-game="Laser Tag PbP"]') || doc.querySelector(".nextBtn");
 						if (button) { button.click(); }
 						return;
 					}

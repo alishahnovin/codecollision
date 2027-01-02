@@ -34,7 +34,7 @@
 		"RollerDerbyPlayer", "SoccerTeam", "CaptureTheFlagTeam", "SoccerBall", "SoccerNet",
 		"RollerDerbyField", "CaptureTheFlagFlag", "KingOfTheHillGame", "KingOfTheHillPlayer",
 		"KingOfTheHillCrown", "CrokinoleGame", "CrokinolePlayer", "GameInfo",
-		"VolleyballGame", "VolleyballPlayer"
+		"VolleyballGame", "VolleyballPlayer", "LaserTagRealTimeGame"
 	];
 
 	var BUILT_INS = ["Math", "Number", "String", "Array", "Object", "JSON", "Boolean", "Date"].concat(BASES);

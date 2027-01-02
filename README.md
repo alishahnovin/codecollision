@@ -70,7 +70,19 @@ for about 300 ms while play continues.
 
 # Laser Tag
 
-Select **Laser Tag** in `codecollision.html`, then load
+**Laser Tag** is real-time: players choose movements independently, and an
+optional shot fires as soon as its shooter stops. Hits eliminate immediately;
+simultaneous shots are resolved together. Beams remain visible for 800 ms, and
+the shooter waits for its beam to clear before choosing again. Other players
+keep moving. A round ends after visible beams clear.
+
+Select **Laser Tag** and load
+`strategies/LaserTagRealTime/RandomLaserTagRealTime.js` for a random baseline.
+The observation and shot contract is the same as Laser Tag PbP below.
+
+# Laser Tag PbP
+
+Select **Laser Tag PbP** in `codecollision.html`, then load
 `strategies/LaserTag/AimAtOpponents.js` and `strategies/LaserTag/RandomLaserTag.js`
 to try the aiming example against the random baseline.
 

@@ -60,7 +60,7 @@ var GameInfo = (function() {
 			]
 		},
 		LaserTag: {
-			name: "Laser Tag",
+			name: "Laser Tag PbP",
 			summary: "Move through the maze and zap the other team.",
 			players: "1, 2, 3",
 			description: "Two teams of three in a walled maze that is randomly generated for each round.",
@@ -71,6 +71,20 @@ var GameInfo = (function() {
 				"A beam stops at the first wall or player it touches, including a teammate. A player who is hit is out for the round.",
 				"After 120 seconds the team with more players left wins the round.",
 				"If both teams have the same number left, or are wiped out together, the round is replayed."
+			]
+		},
+		LaserTagRealTime: {
+			name: "Laser Tag",
+			summary: "Move and fire independently in a real-time maze.",
+			players: "1, 2, 3",
+			description: "Two teams of three in a walled maze that is randomly generated for each round.",
+			objective: "Eliminate the other team to win a round. The first team to win 2 rounds takes the match.",
+			rules: [
+				"Players choose movements independently, without waiting for other players; arrows show their starting directions for 300 ms.",
+				"Return blastLaser: true and a blastAngle to fire when that player's movement stops. The shooter waits 800 ms before choosing again; other players keep moving.",
+				"Shots that finish on the same tick fire simultaneously. A beam stops at the first wall or player, including teammates, and hit players are removed immediately.",
+				"Beams stay visible for 800 ms. When a round ends, the next round waits for visible beams to clear.",
+				"After 120 seconds the team with more players left wins the round. Equal survivors or simultaneous elimination replay the round."
 			]
 		},
 		RollerDerby: {
