@@ -27,7 +27,8 @@ class CodeCollision
 		'King of the Hill':'KingOfTheHill',
 		'Laser Tag':'LaserTag',
 		'Roller Derby':'RollerDerby',
-		'Soccer':'Soccer',
+		'Soccer':'SoccerRealTime',
+		'Soccer PbP':'Soccer',
 		'Soccer Chess':'SoccerChess',
 		'Soccer SML':'SoccerSML',
 		'Sumo':'Sumo',
@@ -130,7 +131,7 @@ class CodeCollision
 		CodeCollision.GameTypes[label].teamType = teamType;
 		CodeCollision.GameTypes[label].hasLaunched = true;
 		
-		if (CodeCollision.IsDemo)
+		if (CodeCollision.IsDemo || CodeCollision.GameType !== CodeCollision.GameTypes[label])
 		{
 			
 		} else {

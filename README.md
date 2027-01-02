@@ -57,6 +57,17 @@ class mySoccerStrategy extends SoccerStrategy
 }
 ```
 
+# Soccer
+
+**Soccer** is real-time: each player chooses a new movement as soon as it
+slows down, without waiting for the other players or the ball. **Soccer PbP**
+retains the original turn-based game. Both use `SoccerStrategy`, the same
+observations and scoring. Load `strategies/SoccerRealTime/RandomSoccerRealTime.js`
+for a random real-time baseline.
+
+Movement arrows in Soccer and Volleyball stay at the start of each movement
+for about 300 ms while play continues.
+
 # Laser Tag
 
 Select **Laser Tag** in `codecollision.html`, then load

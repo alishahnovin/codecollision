@@ -28,7 +28,7 @@
 		"queueMicrotask", "Promise", "Reflect", "Proxy", "Atomics", "SharedArrayBuffer",
 		"performance", "with", "debugger", "export",
 		"Game", "Timer", "Player", "Team", "Field", "GameObject", "Editor", "StrategyRules",
-		"SoccerGame", "SoccerSMLGame", "SoccerChessGame", "CaptureTheFlagGame",
+		"SoccerGame", "SoccerRealTimeGame", "SoccerSMLGame", "SoccerChessGame", "CaptureTheFlagGame",
 		"FloorIsLavaGame", "SumoGame", "RollerDerbyGame", "SoccerPlayer", "SoccerSMLPlayer",
 		"SoccerChessPlayer", "CaptureTheFlagPlayer", "FloorIsLavaPlayer", "SumoPlayer",
 		"RollerDerbyPlayer", "SoccerTeam", "CaptureTheFlagTeam", "SoccerBall", "SoccerNet",

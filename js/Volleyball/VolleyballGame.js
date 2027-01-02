@@ -71,6 +71,7 @@ class VolleyballGame extends Game
 	// Everyone returns to their spot and the ball is tossed between two of the server's players.
 	serve()
 	{
+		if (this.movementArrows) { this.movementArrows.clear(); }
 		this.players.forEach((player) => player.reset());
 		let offset = this.field.width / 3;
 		this.ball.x = this.servingTeam() === this.homeTeam? this.field.x + offset : this.field.x + this.field.width - offset;
@@ -125,7 +126,8 @@ class VolleyballGame extends Game
 		this.players.forEach((player) => {
 			if (!player.isGrounded()) { return; }
 			try {
-				player.setDirection();
+				let vector = player.setDirection();
+				this.recordMovementArrow(player, vector);
 			} catch (e) {
 				CodeCollision.Log(e);
 			}

@@ -88,14 +88,29 @@ var GameInfo = (function() {
 			]
 		},
 		Soccer: {
-			name: "Soccer",
+			name: "Soccer PbP",
 			summary: "Knock the ball into their net.",
 			players: "-1, 0, 1",
 			description: "Two teams of three on a walled field with a ball and a goal at each end.",
 			objective: "Push the ball into the other team's net. The first team to 3 goals wins.",
 			rules: [
+				"All players choose a move together, then wait for movement to stop before the next turn.",
 				"There is no kick: players move the ball by running into it.",
 				"Players and the ball rebound off the walls.",
+				"Positions reset after each goal.",
+				"The match lasts 90 seconds. The higher score wins; equal scores draw."
+			]
+		},
+		SoccerRealTime: {
+			name: "Soccer",
+			summary: "Soccer without waiting for turns.",
+			players: "-1, 0, 1",
+			description: "Two teams of three on a walled field with a ball and a goal at each end.",
+			objective: "Push the ball into the other team's net. The first team to 3 goals wins.",
+			rules: [
+				"Play is continuous: each player chooses a new movement as soon as it slows to a stop, without waiting for the ball or other players.",
+				"Movement arrows stay visible for about 300 ms while play continues.",
+				"There is no kick: players move the ball by running into it. Players and the ball rebound off the walls.",
 				"Positions reset after each goal.",
 				"The match lasts 90 seconds. The higher score wins; equal scores draw."
 			]
@@ -148,6 +163,7 @@ var GameInfo = (function() {
 			rules: [
 				"Angle 0 is toward the net, 90 is straight up and 180 is toward your back wall. Nobody can aim downward.",
 				"Play is real time. A player on the floor is asked for an angle and power and jumps right away; in the air it cannot steer. A very flat jump slides along the floor.",
+				"Movement arrows stay visible for about 300 ms while play continues.",
 				"A ball that touches a player flies off at that player's angle, faster with more power.",
 				"The ball bounces off the walls, ceiling and net. A point goes to the other team when it hits your floor.",
 				"Away serves five balls, then home serves five. The team with more points wins the round; at 5-5, away serves one deciding ball."

@@ -8,7 +8,7 @@ require(
 'js/Soccer/SoccerGame.js'],
 function()
 {
-	CodeCollision.GameType = CodeCollision.GameTypes['Soccer'];
+	CodeCollision.GameType = CodeCollision.GameTypes['Soccer PbP'];
 	require(	
 	[
 	'js/Demo/demoOffrando.js',

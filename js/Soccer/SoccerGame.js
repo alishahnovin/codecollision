@@ -1,6 +1,6 @@
 class SoccerGame extends Game
 {
-	static game = CodeCollision.RegisterGameLoaded({ label: 'Soccer', gameType: this, baseStrategy: SoccerStrategy, playerType: SoccerPlayer, teamType: SoccerTeam }); //REQUIRED
+	static game = CodeCollision.RegisterGameLoaded({ label: 'Soccer PbP', gameType: this, baseStrategy: SoccerStrategy, playerType: SoccerPlayer, teamType: SoccerTeam }); //REQUIRED
 	
 	maxScore = 3;
 	scoreMarkerRadius = 15;

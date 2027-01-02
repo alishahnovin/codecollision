@@ -103,7 +103,31 @@ class Game
 			}
 		}
 		
+		this.drawMovementArrows();
 		this.drawInfoLabels();
+	}
+
+	recordMovementArrow(player, vector)
+	{
+		if (!vector || (vector.vx === 0 && vector.vy === 0)) { return; }
+		if (!this.movementArrows) { this.movementArrows = new Map(); }
+		this.movementArrows.set(player, { x: vector.x, y: vector.y, vx: vector.vx, vy: vector.vy, expires: Date.now() + 300 });
+	}
+
+	drawMovementArrows()
+	{
+		if (!this.movementArrows) { return; }
+		let now = Date.now();
+		this.movementArrows.forEach((arrow, player) => {
+			if (now >= arrow.expires)
+			{
+				this.movementArrows.delete(player);
+				return;
+			}
+			let speed = Math.hypot(arrow.vx, arrow.vy);
+			this.drawVector({ x: arrow.x, y: arrow.y, vx: arrow.vx, vy: arrow.vy,
+				radius: player.radius, color: player.color, amplify: 20 + player.radius / speed });
+		});
 	}
 	
 	drawInfoLabels()
@@ -175,6 +199,7 @@ class Game
 	
 	reset()
 	{
+		if (this.movementArrows) { this.movementArrows.clear(); }
 		for(let i=0;i<this.objects.length;i++)
 		{
 			this.objects[i].reset();

@@ -1,4 +1,25 @@
 // Game descriptions and the classic launch steps: splash, games, rules, strategies.
+test("Registering a dependency does not open its selected game's options prematurely", function() {
+	var saved = {
+		IsDemo: CodeCollision.IsDemo, GameType: CodeCollision.GameType,
+		PresentGameOptions: CodeCollision.PresentGameOptions
+	};
+	var calls = 0;
+	try
+	{
+		CodeCollision.IsDemo = false;
+		CodeCollision.GameType = CodeCollision.GameTypes["Soccer"];
+		CodeCollision.PresentGameOptions = function() { calls++; };
+		CodeCollision.RegisterGameLoaded({ label: "Soccer PbP", gameType: SoccerGame,
+			baseStrategy: SoccerStrategy, playerType: SoccerPlayer, teamType: SoccerTeam });
+		assertEqual(calls, 0);
+		CodeCollision.RegisterGameLoaded({ label: "Soccer", gameType: SoccerRealTimeGame,
+			baseStrategy: SoccerStrategy, playerType: SoccerPlayer, teamType: SoccerTeam });
+		assertEqual(calls, 1);
+	}
+	finally { Object.assign(CodeCollision, saved); }
+});
+
 test("Every game explains itself and lists its real player IDs", function() {
 	var labels = Object.keys(CodeCollision.GameTypes);
 	assertEqual(Object.keys(GameInfo).length, labels.length);

@@ -41,6 +41,7 @@ function attachTimer(game, hasTimedOut)
 test("All registered game types construct and render in a local browser", function() {
 	var games = [
 		{ type: SoccerGame, objectCount: 7 },
+		{ type: SoccerRealTimeGame, objectCount: 7 },
 		{ type: SoccerChessGame, objectCount: 7 },
 		{ type: SoccerSMLGame, objectCount: 7 },
 		{ type: CaptureTheFlagGame, objectCount: 6 },
@@ -60,7 +61,7 @@ test("All registered game types construct and render in a local browser", functi
 		assert(game.canvas.getContext("2d"));
 		game.redraw();
 	}
-	assertEqual(Object.values(CodeCollision.GameTypes).filter(function(info) { return info.hasLaunched; }).length, 11);
+	assertEqual(Object.values(CodeCollision.GameTypes).filter(function(info) { return info.hasLaunched; }).length, 12);
 });
 
 test("Browser canvas rendering draws game objects for each game type", function() {
