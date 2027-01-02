@@ -88,12 +88,28 @@ var GameInfo = (function() {
 			]
 		},
 		RollerDerby: {
-			name: "Roller Derby",
+			name: "Roller Derby PbP",
 			summary: "Race a lap and bounce rivals on the way.",
 			players: "1, 2, 3",
 			description: "Two teams of three on a rink-shaped track with walls on the inside and outside.",
 			objective: "Be the first to get one of your players around the track and across the line.",
 			rules: [
+				"All players choose a move together, then wait for movement to stop before the next turn.",
+				"Players cannot leave the track; they rebound off both walls.",
+				"Angles follow the track: 0 is forward, 90 is toward the inner wall, -90 is toward the outer wall and 180 is backwards.",
+				"Bumping other players is allowed and slows them down.",
+				"Skating backwards over the line does not count as a lap.",
+				"If nobody finishes within 180 seconds, the match is a draw."
+			]
+		},
+		RollerDerbyRealTime: {
+			name: "Roller Derby",
+			summary: "Race a lap with independent, continuous movement.",
+			players: "1, 2, 3",
+			description: "Two teams of three on a rink-shaped track with walls on the inside and outside.",
+			objective: "Be the first to get one of your players around the track and across the line.",
+			rules: [
+				"Players choose movements independently as they slow down, without waiting for others. Arrows show their starting directions for 300 ms.",
 				"Players cannot leave the track; they rebound off both walls.",
 				"Angles follow the track: 0 is forward, 90 is toward the inner wall, -90 is toward the outer wall and 180 is backwards.",
 				"Bumping other players is allowed and slows them down.",

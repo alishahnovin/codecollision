@@ -1,6 +1,6 @@
 class RollerDerbyGame extends Game
 {
-	static game = CodeCollision.RegisterGameLoaded({ label: 'Roller Derby', gameType: this, baseStrategy: RollerDerbyStrategy, playerType: RollerDerbyPlayer }); //REQUIRED
+	static game = CodeCollision.RegisterGameLoaded({ label: 'Roller Derby PbP', gameType: this, baseStrategy: RollerDerbyStrategy, playerType: RollerDerbyPlayer }); //REQUIRED
 	
 	isReady = false;
 	timeout = 180;

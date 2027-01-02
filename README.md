@@ -68,6 +68,14 @@ for a random real-time baseline.
 Movement arrows in Soccer and Volleyball stay at the start of each movement
 for about 300 ms while play continues.
 
+# Roller Derby
+
+**Roller Derby** is real-time: skaters decide independently as they slow down,
+with fixed-origin movement arrows visible for 300 ms. **Roller Derby PbP**
+retains the original shared turns. Both use `RollerDerbyStrategy`, the same
+track-relative angles and lap scoring. Load
+`strategies/RollerDerbyRealTime/RandomRollerDerbyRealTime.js` for a random baseline.
+
 # Laser Tag
 
 **Laser Tag** is real-time: players choose movements independently, and an
